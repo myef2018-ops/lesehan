@@ -228,6 +228,10 @@
   .sos-link:hover{text-decoration:underline}
   .sos-link.is-pending{color:var(--ink-faint);pointer-events:none;font-weight:600}
   .sos-note{margin-top:10px;font-size:.9rem;color:var(--terra);min-height:1.4em;font-weight:600}
+  /* ---------- Ikhtiar Bersama ---------- */
+  .dukung-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .dukung-icon{background:var(--green)}
+  .dukung-icon.terra{background:var(--terra)}
   /* Footer */
   footer{border-top:1px solid var(--line);background:var(--bg-soft);margin-top:36px}
   .foot{padding:26px 0 20px;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:24px}
@@ -287,6 +291,7 @@
     .rubrik{padding:16px;min-height:48px}
     .rubrik-more{padding:10px 12px}
     .sosial-grid{grid-template-columns:1fr}
+    .dukung-grid{grid-template-columns:1fr}
     .sos-card{padding:16px}
     .sos-link{min-height:44px;align-items:center}
     .tulisan-box .big{font-size:1.28rem}
@@ -484,6 +489,37 @@
         </article>
       </div>
       <p class="sos-note" id="sos-note" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- ================= IKHTIAR BERSAMA ================= -->
+  <section id="dukungan" style="padding-top:8px">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Ikhtiar Bersama</p>
+        <h2>Merawat Warisan, Menjaga Pendidikan Islam</h2>
+        <p>Indonesia adalah rumah bagi lembaga pendidikan Islam terbanyak di dunia. Menurut data Kementerian Agama, ada lebih dari 40 ribu pesantren dan lebih dari 80 ribu madrasah di seluruh negeri — dari surau kecil di desa hingga pesantren besar yang santrinya ribuan. Pesantren dan madrasah bukan sekadar sekolah; keduanya adalah warisan yang harus dijaga selamanya. Lesehan ikut mendukung dua ikhtiar untuk merawat warisan itu di era digital:</p>
+      </div>
+      <div class="dukung-grid">
+        <article class="sos-card">
+          <div class="sos-icon dukung-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.2C10.5 5 8.5 4.4 6 4.4v13c2.5 0 4.5.6 6 1.8 1.5-1.2 3.5-1.8 6-1.8v-13c-2.5 0-4.5.6-6 1.8Z"/><path d="M12 6.2v13"/></svg>
+          </div>
+          <h3>Pesantren Kita</h3>
+          <div class="sos-handle">pesantrenkita.my.id</div>
+          <p>Direktori dan profil digital pesantren di seluruh Indonesia: sejarah, tradisi, keunggulan, dan kehidupan santri — tersusun rapi, bisa dicari, dan terus diperbarui.</p>
+          <a class="sos-link" href="https://pesantrenkita.my.id" target="_blank" rel="noopener">Kunjungi Pesantren Kita <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="sos-card">
+          <div class="sos-icon dukung-icon terra" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5.5 21v-7.5M9.75 21v-7.5M14.25 21v-7.5M18.5 21v-7.5"/><path d="M3 13.5 12 5l9 8.5"/><path d="M3 13.5h18"/></svg>
+          </div>
+          <h3>ALMADARIS</h3>
+          <div class="sos-handle">almadaris.my.id</div>
+          <p>Sistem manajemen madrasah: data santri, kehadiran, nilai, PPDB, keuangan, hingga perpustakaan — agar madrasah tertata rapi dan siap menghadapi zaman.</p>
+          <a class="sos-link" href="https://almadaris.my.id" target="_blank" rel="noopener">Kunjungi ALMADARIS <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
     </div>
   </section>
 
