@@ -64,7 +64,7 @@ function lesehan_country() {
     if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) === false) {
         return 'XX';
     }
-    $db = __DIR__ . '/geoip/dbip-country-lite-2026-11.mmdb';
+    $db = __DIR__ . '/geoip/dbip-country-lite-2026-12.mmdb';
     if (!is_file($db)) {
         return 'XX';
     }
