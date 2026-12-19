@@ -334,7 +334,19 @@
   footer h4{color:#e9c46a}
   footer .foot-bottom{border-top-color:rgba(255,255,255,.25);color:#b9c9b4}
   footer .foot-social a{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);color:#fff}
-  @media (max-width:560px){.mag-hero{width:100%;border-radius:0;margin-top:0}}
+  /* Hero tablet/HP: tinggi mengikuti rasio gambar agar sisi gambar tidak banyak terpotong.
+     object-position digeser ke kanan supaya dipan tetap tampak, gunung di tengah tetap masuk. */
+  @media (max-width:900px){
+    .mag-hero img{height:auto;aspect-ratio:16/10;object-position:68% 50%}
+  }
+  @media (max-width:560px){
+    .mag-hero{width:100%;border-radius:0;margin-top:0}
+    .mag-hero img{aspect-ratio:16/9;object-position:68% 50%}
+    .mag-hero .lapisan{padding:18px 20px;background:linear-gradient(to top,rgba(16,46,35,.88),rgba(16,46,35,.35) 60%,transparent)}
+    .mag-kicker{font-size:.68rem;letter-spacing:.12em}
+    .mag-hero h1{font-size:2.4rem}
+    .mag-hero p{font-size:.92rem;line-height:1.4}
+  }
 
   .artikel-buka{margin:16px 0 0;font-weight:700}
   .page-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;align-items:center}
@@ -411,7 +423,7 @@
       <span>© <span id="year">2026</span> Miftah Arifin · lesehan.my.id</span>
       <span id="pengunjung" hidden>Total kunjungan: <b id="pengunjung-angka">…</b></span>
       <span>Jember, Jawa Timur</span>
-      <span>Foto beranda &amp; kartu: Lorem Picsum (Unsplash)</span>
+      <span>Foto hero: ilustrasi · Foto kartu: dokumentasi pribadi &amp; Lorem Picsum (Unsplash)</span>
     </div>
   </div>
 </footer>
