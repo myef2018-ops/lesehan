@@ -35,4 +35,5 @@ collections:
                   - "Catatan Kampus"
                   - "Kosa Kata"
                   - "Cerita Sehari-hari"
+              - { label: "Gambar kartu (opsional, mis. /gambar/nama.jpg)", name: "gambar", widget: "string", required: false }
               - { label: "Isi", name: "isi", widget: "text" }

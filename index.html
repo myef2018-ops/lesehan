@@ -595,7 +595,7 @@
       <span>© <span id="year">2026</span> Miftah Arifin · lesehan.my.id</span>
       <span id="pengunjung" hidden>Total kunjungan: <b id="pengunjung-angka">…</b></span>
       <span>Jember, Jawa Timur</span>
-      <span>Foto hero: ilustrasi · Foto kartu: Lorem Picsum (Unsplash)</span>
+      <span>Foto hero: ilustrasi · Foto kartu: dokumentasi pribadi &amp; Lorem Picsum (Unsplash)</span>
     </div>
   </div>
 </footer>
@@ -805,7 +805,8 @@
         var ringkas = String(paras[0] || "").replace(/\*+/g, "");
         if (ringkas.length > 180) ringkas = ringkas.slice(0, 180).replace(/\s+\S*$/, "") + "…";
         var url = "/tulisan/" + slug(t.judul) + ".html";
-        return "<article class=\"mag-kartu\"><a href=\"" + url + "\"><img src=\"https://picsum.photos/seed/lesehan" + (101 + i) + "/900/600\" alt=\"\" loading=\"lazy\"></a>"
+        var gambar = t.gambar ? esc(t.gambar) : "https://picsum.photos/seed/lesehan" + (101 + i) + "/900/600";
+        return "<article class=\"mag-kartu\"><a href=\"" + url + "\"><img src=\"" + gambar + "\" alt=\"" + esc(t.judul) + "\" loading=\"lazy\"></a>"
           + "<div class=\"isi\"><span class=\"mag-rubrik\">" + esc(t.rubrik) + "</span>"
           + "<h3><a href=\"" + url + "\">" + esc(t.judul) + "</a></h3>"
           + "<p>" + esc(ringkas) + "</p>"
