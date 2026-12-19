@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Lesehan.my.id — ruang pribadi Miftah Arifin untuk gagasan, ide, pikiran, dan renungan." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://lesehan.my.id/" />
+<meta property="og:title" content="Lesehan — Ruang Gagasan &amp; Renungan Miftah Arifin" />
+<meta property="og:description" content="Lesehan.my.id — ruang pribadi Miftah Arifin untuk gagasan, ide, pikiran, dan renungan." />
+<meta property="og:image" content="https://lesehan.my.id/og-image-v3.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="id_ID" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Lesehan — Ruang Gagasan &amp; Renungan Miftah Arifin" />
+<meta name="twitter:description" content="Lesehan.my.id — ruang pribadi Miftah Arifin untuk gagasan, ide, pikiran, dan renungan." />
+<meta name="twitter:image" content="https://lesehan.my.id/og-image-v3.jpg" />
+<link rel="icon" href="data:," />
+<title>Lesehan — Ruang Gagasan &amp; Renungan Miftah Arifin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f8f3e6;
+    --bg-soft:#f0e8d2;
+    --surface:#fffcf3;
+    --surface-2:#f3ecd8;
+    --ink:#21281f;
+    --ink-soft:#47544a;
+    --ink-faint:#6e7d6f;
+    --line:#d8cdae;
+    --green:#173f35;
+    --green-2:#0f2e27;
+    --green-ink:#f0f8f2;
+    --terra:#9e4c24;
+    --terra-soft:#f6e3d3;
+    --gold:#a97e22;
+    --gold-soft:#f7ecd0;
+    --shadow:0 18px 40px rgba(23,63,53,.25);
+    --radius:12px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#131a15;
+      --bg-soft:#19221b;
+      --surface:#1e2a21;
+      --surface-2:#263328;
+      --ink:#ede9dc;
+      --ink-soft:#c9cec0;
+      --ink-faint:#9dab9c;
+      --line:#374635;
+      --green:#0f2e27;
+      --green-2:#82b99d;
+      --green-ink:#edf6f0;
+      --terra:#e08a5f;
+      --terra-soft:#33231c;
+      --gold:#d9a94f;
+      --gold-soft:#2e2716;
+      --shadow:0 18px 40px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{overflow-x:clip}
+  a,button{-webkit-tap-highlight-color:transparent}
+  [id]{scroll-margin-top:84px}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none !important; animation:none !important} }
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:var(--green-2)}
+  .wrap{width:min(1120px,calc(100% - 40px));margin:0 auto}
+  /* ---------- Top bar ---------- */
+  .topbar{position:sticky;top:0;z-index:20;background:var(--green)}
+  .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+  .wordmark{font-family:"Lora",serif;font-weight:700;font-size:1.45rem;letter-spacing:.01em;color:var(--ink);text-decoration:none;line-height:1}
+  .wordmark span{color:var(--terra)}
+  .wordmark small{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-weight:600;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-faint);margin-top:4px}
+  .topbar .wordmark{color:var(--green-ink)}
+  .topbar .wordmark span{color:#d9a94f}
+  .topbar .wordmark small{color:var(--green-ink);opacity:.75}
+  .nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;align-items:flex-start}
+  .nav > a{color:var(--ink-soft);text-decoration:none;font-size:.9rem;font-weight:600;padding:8px 12px;border-radius:999px}
+  .nav > a:hover{background:var(--surface-2);color:var(--ink)}
+  .topbar .nav > a{color:var(--green-ink)}
+  .topbar .nav > a:hover{background:rgba(255,255,255,.14);color:var(--green-ink)}
+  /* Menu tarik-turun (pull down) — untuk menambah sub menu, sisipkan <li> baru di dalam .drop-menu */
+  .nav-item{position:relative}
+  .nav-drop-btn{color:var(--ink-soft);background:none;border:none;cursor:pointer;font-family:inherit;font-size:.9rem;font-weight:600;padding:8px 12px;border-radius:999px;display:inline-flex;align-items:center;gap:6px}
+  .nav-drop-btn:hover{background:var(--surface-2);color:var(--ink)}
+  .topbar .nav-drop-btn{color:var(--green-ink)}
+  .topbar .nav-drop-btn:hover{background:rgba(255,255,255,.14);color:var(--green-ink)}
+  .nav-chev{display:inline-block;font-size:.68rem;transition:transform .2s}
+  .nav-item.open .nav-chev{transform:rotate(180deg)}
+  .drop-menu{position:absolute;top:calc(100% + 6px);right:0;min-width:216px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:6px;list-style:none;margin:0;display:none;z-index:40}
+  .nav-item.open .drop-menu{display:block}
+  @media (hover:hover) and (min-width:561px){
+    .nav-item:hover .drop-menu,.nav-item:focus-within .drop-menu{display:block}
+    .nav-item:hover .nav-chev{transform:rotate(180deg)}
+  }
+  .drop-menu a{display:block;color:var(--ink-soft);text-decoration:none;font-size:.9rem;font-weight:600;padding:9px 12px;border-radius:8px;white-space:nowrap}
+  .drop-menu a:hover{background:var(--surface-2);color:var(--ink)}
+  /* ---------- Hero ---------- */
+  .hero{padding:32px 0 8px}
+  .hero-grid{display:grid;grid-template-columns:1fr}
+  .hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--terra)}
+  .hero-eyebrow::before{content:"";width:28px;height:2px;background:var(--terra);display:inline-block}
+  h1{font-family:"Lora",serif;font-weight:600;font-size:clamp(2.3rem,5.4vw,3.9rem);line-height:1.08;margin:12px 0 12px;letter-spacing:-.01em}
+  h1 em{font-style:italic;color:var(--green-2)}
+  @media (prefers-color-scheme: dark){ h1 em{color:var(--gold)} }
+  .hero-lede{font-size:1.13rem;color:var(--ink-soft);margin:0 0 14px;max-width:34rem}
+  .hero-lede strong{color:var(--ink)}
+  .hero-author{display:flex;gap:14px;align-items:center;padding:16px 0 22px;border-top:1px solid var(--line)}
+  .avatar{width:52px;height:52px;flex:0 0 52px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-family:"Lora",serif;font-weight:700;font-size:1.05rem}
+  .hero-author b{display:block;font-size:.98rem}
+  .hero-author span{font-size:.87rem;color:var(--ink-faint)}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:.94rem;padding:12px 20px;border-radius:999px;border:1px solid transparent;cursor:pointer;font-family:inherit}
+  .btn-primary{background:var(--green);color:#fff}
+  .btn-primary:hover{background:var(--green-2)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--ink-faint)}
+  .hero-fig{position:relative}
+  .hero-fig img{border-radius:14px;box-shadow:var(--shadow);aspect-ratio:4/3.1;object-fit:cover;width:100%;outline:1px solid var(--line);outline-offset:5px}
+  .hero-fig figcaption{margin-top:12px;font-size:.83rem;color:var(--ink-faint);font-style:italic;text-align:center}
+  .hero-note{font-family:"Lora",serif;font-style:italic;font-size:1rem;color:var(--ink-soft);margin-top:12px;text-align:justify}
+  /* Mutiara */
+  .mutiara-panel{background:var(--green);color:#fff;border-radius:16px;padding:clamp(22px,4vw,34px) clamp(18px,4vw,38px);outline:1px solid rgba(217,169,79,.55);outline-offset:-10px;box-shadow:var(--shadow)}
+  .artikel-panel{background:#f7ecd0;color:#21281f;border-radius:16px;padding:clamp(22px,4vw,34px) clamp(18px,4vw,38px);outline:1px solid var(--gold);outline-offset:-10px;box-shadow:var(--shadow)}
+  .artikel-panel .artikel-kicker{font-size:.78rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--terra);margin:0 0 8px}
+  .artikel-panel h3{font-family:"Lora",serif;font-size:clamp(1.35rem,2.6vw,1.7rem);line-height:1.25;margin:0 0 6px;font-weight:700}
+  .artikel-panel .artikel-meta{font-size:.85rem;color:#47544a;margin:0 0 14px}
+  .artikel-panel .artikel-isi{line-height:1.6;text-align:justify}
+  .artikel-buka{margin:16px 0 0;font-weight:700}
+  .artikel-isi p{margin:0 0 12px}
+  .artikel-isi p:last-child{margin-bottom:0}
+  .mutiara-panel h2{color:#fff;margin:0 0 10px}
+  .mutiara-date{font-size:.78rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.85);margin:0 0 12px}
+  .mutiara-quote{font-family:"Lora",serif;font-size:clamp(1.22rem,2.4vw,1.42rem);line-height:1.45;margin:0 0 12px;max-width:46rem}
+  .mutiara-ar{font-family:"Amiri",serif;font-size:clamp(1.45rem,3vw,1.75rem);line-height:1.8;text-align:right;margin:0 0 10px}
+  .mutiara-tr{font-family:"Lora",serif;font-size:clamp(1.08rem,2vw,1.24rem);line-height:1.45;margin:0 0 16px;max-width:46rem}
+  .mutiara-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .btn-light{background:#fff;color:#173f35}
+  .btn-light:hover{background:var(--gold-soft);color:#173f35}
+  .btn-outline-w{background:transparent;color:#fff;border-color:rgba(255,255,255,.65)}
+  .btn-outline-w:hover{border-color:#fff}
+  .copy-status{font-size:.88rem;font-weight:600;color:#fff;min-height:1.3em}
+  .semangat{border-top:1px solid rgba(255,255,255,.35);margin-top:20px;padding-top:16px;display:flex;gap:16px;align-items:flex-start}
+  .semangat .badge{flex:0 0 auto;font-weight:800;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.18);color:#fff;padding:7px 12px;border-radius:999px;margin-top:3px}
+  .semangat p{margin:0;font-family:"Lora",serif;font-style:italic;font-size:1.04rem;line-height:1.5}
+  .semangat .note{display:block;margin-top:6px;font-family:"Plus Jakarta Sans",sans-serif;font-style:normal;font-size:.83rem;color:rgba(255,255,255,.82)}
+  /* ---------- Sections ---------- */
+  section{padding:32px 0}
+  .sec-head{max-width:42rem;margin-bottom:18px}
+  .sec-head .kicker{font-size:.76rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--terra);margin:0 0 6px}
+  h2{font-family:"Lora",serif;font-weight:600;font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.15;margin:0 0 8px}
+  .sec-head p{color:var(--ink-soft);margin:0;font-size:1.02rem}
+  /* Rubrik */
+  .rubrik-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:start}
+  .rubrik{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-align:left;cursor:pointer;font-family:inherit;color:inherit;width:100%;transition:border-color .2s, transform .2s;display:flex;flex-direction:column}
+  .rubrik:hover{border-color:var(--terra)}
+  .rubrik[aria-expanded="true"]{border-color:var(--green-2);box-shadow:0 0 0 2px var(--green-2) inset}
+  .rubrik .num{font-family:"Lora",serif;font-style:italic;color:var(--terra);font-size:.95rem}
+  .rubrik h3{font-family:"Lora",serif;font-size:1.28rem;margin:8px 0 8px;font-weight:600}
+  .rubrik p{margin:0;color:var(--ink-soft);font-size:.94rem}
+  .rubrik-toggle{margin-top:10px;font-size:.82rem;font-weight:700;color:var(--green-2);display:inline-flex;align-items:center;gap:6px}
+  .rubrik-toggle .chev{display:inline-block;transition:transform .2s}
+  .rubrik[aria-expanded="true"] .rubrik-toggle .chev{transform:rotate(180deg)}
+  .rubrik-more{display:block;margin-top:10px;padding:10px 14px;background:var(--surface-2);border-radius:10px;font-size:.94rem;line-height:1.5;color:var(--ink-soft)}
+  .rubrik-more[hidden]{display:none}
+  .rubrik[aria-expanded="true"] .rubrik-more{animation:rubrik-in .25s ease}
+  .rubrik-articles{grid-column:1/-1;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+  .rubrik-articles[hidden]{display:none}
+  .rubrik-list-head{font-weight:700;margin:0 0 6px}
+  .rubrik-list-note{color:var(--ink-soft);margin:0}
+  .rubrik-articles details{border-top:1px solid var(--line);padding:10px 0}
+  .rubrik-articles details:first-of-type{border-top:0}
+  .rubrik-articles .arsip-judul{padding:10px 0;margin:0}
+  .rubrik-articles .arsip-judul + .arsip-judul{border-top:1px solid var(--line)}
+  .rubrik-articles .arsip-judul a{font-weight:700;text-decoration:none;color:var(--ink)}
+  .rubrik-articles .arsip-judul a:hover{text-decoration:underline}
+  .rubrik-articles .arsip-judul .artikel-meta{font-weight:400;font-size:.85rem;color:var(--ink-soft)}
+  .rubrik-articles summary{cursor:pointer;font-weight:700;line-height:1.5}
+  .rubrik-articles summary .artikel-meta{font-weight:400;font-size:.85rem;color:var(--ink-soft)}
+  .rubrik-articles .artikel-isi{margin-top:10px;line-height:1.6;text-align:justify}
+  @keyframes rubrik-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+  /* Tulisan */
+  .tulisan-box{background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);padding:clamp(26px,4vw,44px);text-align:center}
+  .tulisan-box .big{font-family:"Lora",serif;font-size:1.45rem;font-weight:600;margin:0 0 10px}
+  .tulisan-box p{color:var(--ink-soft);max-width:36rem;margin:0 auto 20px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .chip{font-size:.83rem;font-weight:700;background:var(--bg-soft);border:1px solid var(--line);color:var(--ink-soft);padding:7px 13px;border-radius:999px}
+  /* Tentang */
+  .tentang-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+  .tentang-grid p{color:var(--ink-soft);margin:0 0 16px}
+  .tentang-grid p strong{color:var(--ink)}
+  .fact-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+  .fact-list li{display:grid;grid-template-columns:130px 1fr;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+  .fact-list dt,.fact-list .k{font-weight:700;color:var(--ink-faint);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;padding-top:2px}
+  .fact-list .v{color:var(--ink)}
+  .karya{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .karya h3{font-family:"Lora",serif;margin:0 0 14px;font-size:1.2rem}
+  .karya ul{margin:0;padding-left:18px;color:var(--ink-soft);font-size:.96rem}
+  .karya li{margin-bottom:10px}
+  .karya li b{color:var(--ink)}
+  /* Sinau strip */
+  .sinau{border:1px solid var(--line);background:var(--gold-soft);border-radius:var(--radius);padding:24px 26px;display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+  .sinau h3{font-family:"Lora",serif;margin:0 0 6px;font-size:1.3rem;color:var(--ink)}
+  .sinau p{margin:0;color:var(--ink-soft);max-width:38rem;font-size:.97rem}
+  .sinau .badge{font-weight:800;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;background:var(--surface);border:1px solid var(--line);color:var(--terra);padding:9px 14px;border-radius:999px;white-space:nowrap}
+  /* ---------- Media sosial ---------- */
+  .sosial-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .sos-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:8px}
+  .sos-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff;flex:0 0 48px}
+  .sos-icon svg{width:26px;height:26px}
+  .sos-ig{background:#b03a5b}
+  .sos-fb{background:#2b4a77}
+  .sos-tw{background:#1c1c1c}
+  .sos-yt{background:#a62b1f}
+  @media (prefers-color-scheme: dark){ .sos-tw{background:#333} }
+  .sos-card h3{font-family:"Lora",serif;margin:2px 0 0;font-size:1.18rem}
+  .sos-handle{font-weight:700;font-size:.95rem;color:var(--ink)}
+  .sos-handle.pending{color:var(--ink-faint);font-weight:600;font-size:.9rem}
+  .sos-card p{margin:0;color:var(--ink-soft);font-size:.9rem;flex:1}
+  .sos-link{font-weight:800;font-size:.9rem;text-decoration:none;color:var(--green-2);display:inline-flex;align-items:center;gap:6px}
+  .sos-link:hover{text-decoration:underline}
+  .sos-link.is-pending{color:var(--ink-faint);pointer-events:none;font-weight:600}
+  .sos-note{margin-top:10px;font-size:.9rem;color:var(--terra);min-height:1.4em;font-weight:600}
+  /* ---------- Ikhtiar Bersama ---------- */
+  .dukung-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .dukung-icon{background:var(--green)}
+  .dukung-icon.terra{background:var(--terra)}
+  /* Footer */
+  footer{border-top:1px solid var(--line);background:var(--bg-soft);margin-top:36px}
+  .foot{padding:26px 0 20px;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:24px}
+  .foot .wordmark{font-size:1.3rem}
+  .foot p{color:var(--ink-soft);font-size:.92rem;margin:10px 0 0;max-width:22rem}
+  .foot h4{margin:0 0 12px;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint)}
+  .foot ul{list-style:none;margin:0;padding:0}
+  .foot li{margin-bottom:8px}
+  .foot a{color:var(--ink-soft);text-decoration:none;font-size:.94rem}
+  .foot a:hover{color:var(--ink);text-decoration:underline}
+  .foot-social{display:flex;gap:10px}
+  .foot-social a{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;color:var(--ink-soft)}
+  .foot-social a:hover{color:var(--ink);border-color:var(--ink-faint)}
+  .foot-social a.is-pending{opacity:.45;pointer-events:none}
+  .foot-social svg{width:19px;height:19px}
+  .foot-bottom{border-top:1px solid var(--line);padding:12px 0 16px;font-size:.85rem;color:var(--ink-faint);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  /* Responsive */
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:20px}
+    .rubrik-grid{grid-template-columns:repeat(2,1fr)}
+    .sosial-grid{grid-template-columns:repeat(2,1fr)}
+    .tentang-grid{grid-template-columns:1fr;gap:28px}
+    .foot{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:560px){
+    .wrap{width:calc(100% - 32px)}
+    [id]{scroll-margin-top:64px}
+    /* Top bar HP: wordmark sebaris dengan tombol Mutiara & Rubrik, spasi dirapatkan */
+    .topbar-in{flex-direction:row;align-items:center;gap:8px;padding:8px 0}
+    .wordmark{font-size:1.25rem}
+    .wordmark small{display:none}
+    .nav{display:flex;gap:6px;width:auto;flex:0 0 auto}
+    .topbar .nav > a,.topbar .nav-drop-btn{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:7px 10px;font-size:.85rem;background:var(--surface);border:1px solid var(--line);border-radius:10px;text-align:center;width:auto;color:var(--ink-soft)}
+    .topbar .nav > a:hover,.topbar .nav-drop-btn:hover{background:var(--surface-2);color:var(--ink)}
+    .nav-item{display:block}
+    .drop-menu{top:calc(100% + 4px);min-width:min(216px,78vw)}
+    .nav-item:first-child .drop-menu{left:0;right:auto}
+    .drop-menu a{padding:11px 12px;white-space:normal}
+    /* Hero */
+    section{padding:24px 0}
+    .hero{padding-top:16px}
+    h1{font-size:2.15rem}
+    .hero-lede{font-size:1.04rem}
+    .hero-cta .btn{width:100%;justify-content:center;min-height:48px}
+    .hero-note{font-size:.95rem}
+    .hero-fig figcaption{font-size:.8rem}
+    /* Gambar hero HP: selebar layar (full-bleed), sedikit lebih besar */
+    .hero-fig{margin-left:-16px;margin-right:-16px}
+    .hero-fig img{border-radius:0;outline:none}
+    /* Panel mutiara di HP */
+    .mutiara-panel{padding:18px 16px;outline-offset:-7px}
+    .artikel-panel{padding:18px 16px;outline-offset:-7px}
+    .mutiara-actions .btn{width:100%;justify-content:center;min-height:48px}
+    .semangat{flex-direction:column;gap:8px}
+    /* Kartu & daftar */
+    .rubrik-grid{grid-template-columns:1fr}
+    .rubrik{padding:16px;min-height:48px}
+    .rubrik-more{padding:10px 12px}
+    .sosial-grid{grid-template-columns:1fr}
+    .dukung-grid{grid-template-columns:1fr}
+    .sos-card{padding:16px}
+    .sos-link{min-height:44px;align-items:center}
+    .tulisan-box .big{font-size:1.28rem}
+    /* Footer */
+    .foot{grid-template-columns:1fr;gap:18px;padding:22px 0 18px}
+    .foot-social a{width:44px;height:44px}
+    .foot-bottom{flex-direction:column;gap:4px}
+    .fact-list li{grid-template-columns:1fr;gap:2px}
+  }
+  @media (max-width:360px){
+    .wrap{width:calc(100% - 24px)}
+    .hero-fig{margin-left:-12px;margin-right:-12px}
+    h1{font-size:1.95rem}
+    h2{font-size:1.55rem}
+    .nav > a,.nav-drop-btn{font-size:.84rem}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="wordmark" href="#beranda">Lesehan<span>.</span><small>lesehan.my.id</small></a>
+    <!-- Sub menu baru: tambahkan baris <li><a href="#tujuan">Nama Sub Menu</a></li> di dalam daftar .drop-menu yang sesuai. -->
+    <nav class="nav" aria-label="Navigasi utama">
+      <a href="https://sinau.lesehan.my.id">Sinau</a>
+      <a href="https://ceria.lesehan.my.id">Belajar Ceria</a>
+      <div class="nav-item">
+        <button class="nav-drop-btn" type="button" aria-haspopup="true" aria-expanded="false">Rubrik <span class="nav-chev" aria-hidden="true">▾</span></button>
+        <ul class="drop-menu">
+          <li><a href="/rubrik/esai-ringan.html">Esai Ringan</a></li>
+          <li><a href="/rubrik/opini.html">Opini</a></li>
+          <li><a href="/rubrik/refleksi.html">Refleksi</a></li>
+          <li><a href="/rubrik/catatan-kampus.html">Catatan Kampus</a></li>
+          <li><a href="/rubrik/catatan-kuliah.html">Catatan Kuliah</a></li>
+          <li><a href="/rubrik/kosa-kata.html">Kosa Kata</a></li>
+          <li><a href="/rubrik/cerita-sehari-hari.html">Cerita Sehari-hari</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="beranda">
+
+
+  <!-- ================= HERO ================= -->
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <p class="hero-eyebrow">Teras Rumah Kita</p>
+        <p class="hero-note">Lesehan itu sederhana. Di teras ini semua duduk sama rendah — tidak ada kursi yang lebih tinggi, tidak ada panggung, tidak ada yang lebih tinggi dan tidak ada yang lebih rendah. Semua sejajar di lantai yang sama, karena lesehan mengajarkan satu hal, duduk sama rendah. Bukan karena tidak ada kursi, melainkan karena tidak ada yang perlu merasa lebih tinggi untuk didengar; lesehan berarti sejajar, semua setara, semua didengar, supaya setiap kata sampai ke hati yang lapang dan terbuka untuk siapa saja.<br><br>Lesehan adalah tempat untuk menuangkan gagasan, ide, pikiran, dan renungan.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MUTIARA ================= -->
+  <!-- ================= ARTIKEL TERBARU ================= -->
+  <section id="artikel-terbaru" style="padding-top:16px">
+    <div class="wrap">
+      <div class="artikel-panel" id="artikel-terbaru-card">Memuat artikel terbaru…</div>
+    </div>
+  </section>
+
+  <section id="mutiara" style="padding-top:16px">
+    <div class="wrap">
+      <div class="mutiara-panel">
+        <h2>Mutiara hari ini</h2>
+        <p class="mutiara-date">Tentang mendoakan sesama · 19 Desember 2026</p>
+        <p class="mutiara-quote">Doa terbaik sering lahir diam-diam untuk orang lain — saat kau mendoakan saudaramu tanpa ia tahu, malaikat pun mendoakan kebaikan yang sama untukmu.</p>
+        <p class="mutiara-ar" dir="rtl" lang="ar">دَعْوَةُ الْمَرْءِ الْمُسْلِمِ لِأَخِيهِ بِظَهْرِ الْغَيْبِ مُسْتَجَابَةٌ، عِنْدَ رَأْسِهِ مَلَكٌ مُوَكَّلٌ، كُلَّمَا دَعَا لِأَخِيهِ بِخَيْرٍ قَالَ الْمَلَكُ الْمُوَكَّلُ بِهِ: آمِينَ، وَلَكَ بِمِثْلٍ</p>
+        <p class="mutiara-tr">“Doa seorang Muslim untuk saudaranya tanpa sepengetahuannya adalah doa yang mustajab. Di dekat kepalanya ada malaikat yang diwakilkan; setiap kali ia mendoakan saudaranya dengan kebaikan, malaikat itu berkata: Amin, dan untukmu pun seperti itu.” — HR. Muslim</p>
+        <div class="mutiara-actions">
+          <button class="btn btn-light" type="button" id="salin-kutipan">Salin Kutipan</button>
+          <a class="btn btn-outline-w" href="https://www.instagram.com/miftah_jbr" target="_blank" rel="noopener">Lihat di Instagram @miftah_jbr</a>
+          <a class="btn btn-outline-w" id="tautan-mutiara" href="/arsip.html">Buka Halaman Mutiara Kata ↗</a>
+          <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+        </div>
+        <div class="semangat" id="penyemangat">
+          <span class="badge">Penyemangat</span>
+          <div>
+            <p>Kita tidak perlu memiliki semua jawaban untuk melangkah dengan benar — cukup menjaga kejujuran pada satu langkah hari ini, dan membiarkan kejelasan datang seiring perjalanan.</p>
+            <span class="note">Kalimat penyemangat — ditulis untuk semua orang, agar bisa dibagikan kepada siapa saja.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RUBRIK ================= -->
+  <section id="rubrik">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Rubrik</p>
+      </div>
+      <div class="rubrik-grid" role="group" aria-label="Pilih rubrik">
+        <button class="rubrik" type="button" aria-expanded="false">
+          <span class="num">— satu</span><h3>Esai Ringan</h3><p>Gagasan sehari-hari yang ditulis ringan, tanpa beban.</p>
+          <span class="rubrik-toggle"><span class="chev" aria-hidden="true">▾</span></span>
+          <span class="rubrik-more" hidden>Tulisan pendek yang berangkat dari hal-hal kecil sehari-hari — dibaca sekali duduk, tetapi semoga tinggalnya lama di kepala.</span>
+        </button>
+          <div class="rubrik-articles" hidden><p class="rubrik-list-note">Memuat daftar artikel…</p></div>
+        <button class="rubrik" type="button" aria-expanded="false">
+          <span class="num">— dua</span><h3>Opini</h3><p>Pandangan atas isu yang sedang berjalan.</p>
+          <span class="rubrik-toggle"><span class="chev" aria-hidden="true">▾</span></span>
+          <span class="rubrik-more" hidden>Sikap dan pandangan atas isu pendidikan, keagamaan, dan kehidupan kampus — disampaikan terbuka, dengan argumen yang bisa diperdebatkan.</span>
+        </button>
+          <div class="rubrik-articles" hidden><p class="rubrik-list-note">Memuat daftar artikel…</p></div>
+        <button class="rubrik" type="button" aria-expanded="false">
+          <span class="num">— tiga</span><h3>Refleksi</h3><p>Renungan pelan-pelan, untuk diri sendiri terlebih dahulu.</p>
+          <span class="rubrik-toggle"><span class="chev" aria-hidden="true">▾</span></span>
+          <span class="rubrik-more" hidden>Perenungan yang lebih sunyi: tentang ilmu, umur, amanah, dan perjalanan menjadi manusia yang terus belajar.</span>
+        </button>
+          <div class="rubrik-articles" hidden><p class="rubrik-list-note">Memuat daftar artikel…</p></div>
+        <button class="rubrik" type="button" aria-expanded="false">
+          <span class="num">— empat</span><h3>Catatan Kampus</h3><p>Dari kelas, bimbingan, dan kehidupan akademik.</p>
+          <span class="rubrik-toggle"><span class="chev" aria-hidden="true">▾</span></span>
+          <span class="rubrik-more" hidden>Catatan dari ruang kuliah, rapat, dan koridor Pascasarjana — tentang mutu, mengajar, membimbing, dan menjaga marwah perguruan tinggi.</span>
+        </button>
+          <div class="rubrik-articles" hidden><p class="rubrik-list-note">Memuat daftar artikel…</p></div>
+        <button class="rubrik" type="button" aria-expanded="false">
+          <span class="num">— lima</span><h3>Catatan Kuliah</h3><p>Catatan dari ruang kuliah dan bahan ajar.</p>
+          <span class="rubrik-toggle"><span class="chev" aria-hidden="true">▾</span></span>
+          <span class="rubrik-more" hidden>Ringkasan dan renungan dari perkuliahan — hukum keluarga, perbandingan hukum, dan pemikiran Islam — ditulis agar mudah dibaca ulang dan dibagikan.</span>
+        </button>
+          <div class="rubrik-articles" hidden><p class="rubrik-list-note">Memuat daftar artikel…</p></div>
+        <button class="rubrik" type="button" aria-expanded="false">
+          <span class="num">— enam</span><h3>Kosa Kata</h3><p>Petikan kata dalam kehidupan kita</p>
+          <span class="rubrik-toggle"><span class="chev" aria-hidden="true">▾</span></span>
+          <span class="rubrik-more" hidden>Mengenal kata dan ungkapan, memahami makna, serta menemukan hikmah di baliknya.</span>
+        </button>
+          <div class="rubrik-articles" hidden><p class="rubrik-list-note">Memuat daftar artikel…</p></div>
+        <button class="rubrik" type="button" aria-expanded="false">
+          <span class="num">— tujuh</span><h3>Cerita Sehari-hari</h3><p>Kisah kecil yang singgah di tengah kesibukan.</p>
+          <span class="rubrik-toggle"><span class="chev" aria-hidden="true">▾</span></span>
+          <span class="rubrik-more" hidden>Kisah-kisah kecil dari rumah, perjalanan, dan perjumpaan dengan orang-orang biasa yang sering justru mengajarkan hal luar biasa.</span>
+        </button>
+          <div class="rubrik-articles" hidden><p class="rubrik-list-note">Memuat daftar artikel…</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MEDIA SOSIAL ================= -->
+  <!--
+    TAUTAN MEDIA SOSIAL — cara mengganti:
+    Isi alamat akun asli pada objek SOCIAL_LINKS di bagian skrip di bawah halaman ini.
+    Instagram sudah terisi: https://www.instagram.com/miftah_jbr
+    Facebook: https://www.facebook.com/share/1Jr8r7mXZv/ (profil Miftah Arifin, @asskaku)
+    Twitter / X: https://x.com/miftahjbr (@miftahjbr)
+    YouTube: https://www.youtube.com/@miftaharifin-v3r (channel Miftah Arifin, @miftaharifin-v3r)
+  -->
+  <section id="sosial" style="padding-top:8px">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Media Sosial</p>
+        <h2>Ikuti di media sosial</h2>
+        <p>Gagasan dan kata mutiara dari lesehan ini juga dibagikan melalui akun media sosial pemilik situs. Instagram, Facebook, Twitter / X, dan YouTube sudah terhubung — ketuk untuk berkunjung.</p>
+      </div>
+      <div class="sosial-grid">
+        <article class="sos-card">
+          <div class="sos-icon sos-ig" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg>
+          </div>
+          <h3>Instagram</h3>
+          <div class="sos-handle">@miftah_jbr</div>
+          <p>Kata mutiara harian dan keseharian dalam bentuk foto dan kutipan singkat.</p>
+          <a class="sos-link" data-social="instagram" href="https://www.instagram.com/miftah_jbr" target="_blank" rel="noopener">Kunjungi Instagram <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="sos-card">
+          <div class="sos-icon sos-fb" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.2 21v-7.2h2.4l.4-2.9h-2.8V9c0-.84.24-1.4 1.46-1.4h1.5V5.05c-.26-.03-1.16-.11-2.2-.11-2.18 0-3.67 1.33-3.67 3.77v2.19H8.9v2.9h2.4V21h2.9Z"/></svg>
+          </div>
+          <h3>Facebook</h3>
+          <div class="sos-handle">@asskaku</div>
+          <p>Tulisan dan kabar yang dibagikan untuk jejaring yang lebih luas.</p>
+          <a class="sos-link" data-social="facebook" href="https://www.facebook.com/share/1Jr8r7mXZv/" target="_blank" rel="noopener">Kunjungi Facebook <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="sos-card">
+          <div class="sos-icon sos-tw" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 4l16 16M20 4L4 20"/></svg>
+          </div>
+          <h3>Twitter / X</h3>
+          <div class="sos-handle">@miftahjbr</div>
+          <p>Pikiran singkat dan tanggapan ringkas atas hal-hal yang sedang berjalan.</p>
+          <a class="sos-link" data-social="twitter" href="https://x.com/miftahjbr" target="_blank" rel="noopener">Kunjungi Twitter / X <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="sos-card">
+          <div class="sos-icon sos-yt" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M10.2 9.3v5.4c0 .45.5.74.9.52l4.6-2.7a.62.62 0 0 0 0-1.04l-4.6-2.7a.62.62 0 0 0-.9.52Z"/></svg>
+          </div>
+          <h3>YouTube</h3>
+          <div class="sos-handle">@miftaharifin-v3r</div>
+          <p>Rekaman ceramah, kuliah, dan perbincangan dalam bentuk video.</p>
+          <a class="sos-link" data-social="youtube" href="https://www.youtube.com/@miftaharifin-v3r" target="_blank" rel="noopener">Kunjungi YouTube <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+      <p class="sos-note" id="sos-note" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- ================= IKHTIAR BERSAMA ================= -->
+  <section id="dukungan" style="padding-top:8px">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Ikhtiar Bersama</p>
+        <h2>Merawat Warisan, Menjaga Pendidikan Islam</h2>
+        <p>Indonesia adalah rumah bagi lembaga pendidikan Islam terbanyak di dunia. Menurut data Kementerian Agama, ada lebih dari 40 ribu pesantren dan lebih dari 80 ribu madrasah di seluruh negeri — dari surau kecil di desa hingga pesantren besar yang santrinya ribuan. Pesantren dan madrasah bukan sekadar sekolah; keduanya adalah warisan yang harus dijaga selamanya. Lesehan.my.id ikut mendukung dalam ikhtiar untuk merawat warisan itu di era digital hari ini, esok, seterusnya dan selamanya.</p>
+      </div>
+      <div class="dukung-grid">
+        <article class="sos-card">
+          <div class="sos-icon dukung-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.2C10.5 5 8.5 4.4 6 4.4v13c2.5 0 4.5.6 6 1.8 1.5-1.2 3.5-1.8 6-1.8v-13c-2.5 0-4.5.6-6 1.8Z"/><path d="M12 6.2v13"/></svg>
+          </div>
+          <h3>Pesantren Kita</h3>
+          <div class="sos-handle">pesantrenkita.my.id</div>
+          <p>Direktori dan profil digital pesantren di seluruh Indonesia: sejarah, tradisi, keunggulan, dan kehidupan santri — tersusun rapi, bisa dicari, dan terus diperbarui.</p>
+          <a class="sos-link" href="https://pesantrenkita.my.id" target="_blank" rel="noopener">Kunjungi Pesantren Kita <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="sos-card">
+          <div class="sos-icon dukung-icon terra" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5.5 21v-7.5M9.75 21v-7.5M14.25 21v-7.5M18.5 21v-7.5"/><path d="M3 13.5 12 5l9 8.5"/><path d="M3 13.5h18"/></svg>
+          </div>
+          <h3>ALMADARIS</h3>
+          <div class="sos-handle">almadaris.my.id</div>
+          <p>Sistem manajemen madrasah dan sekolah: data siswa, kehadiran, nilai, PPDB, keuangan, hingga perpustakaan — agar madrasah dan sekolah tertata rapi dan siap menghadapi zaman.</p>
+          <a class="sos-link" href="https://almadaris.my.id" target="_blank" rel="noopener">Kunjungi ALMADARIS <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="wordmark" href="#beranda">Lesehan<span>.</span></a>
+        <p>Ruang pribadi Miftah Arifin untuk gagasan, ide, pikiran, dan renungan — dari Jember, untuk siapa saja.</p>
+      </div>
+      <div>
+        <h4>Jelajahi</h4>
+        <ul>
+          <li><a href="https://sinau.lesehan.my.id">Sinau</a></li>
+          <li><a href="https://ceria.lesehan.my.id">Belajar Ceria</a></li>
+          <li><a href="arsip.html">Arsip</a></li>
+          <li><a href="statistik.php">Sebaran Kunjungan</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Media Sosial</h4>
+        <div class="foot-social">
+          <a data-social="instagram" href="https://www.instagram.com/miftah_jbr" target="_blank" rel="noopener" aria-label="Instagram @miftah_jbr">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a data-social="facebook" href="https://www.facebook.com/share/1Jr8r7mXZv/" target="_blank" rel="noopener" aria-label="Facebook @asskaku">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.2 21v-7.2h2.4l.4-2.9h-2.8V9c0-.84.24-1.4 1.46-1.4h1.5V5.05c-.26-.03-1.16-.11-2.2-.11-2.18 0-3.67 1.33-3.67 3.77v2.19H8.9v2.9h2.4V21h2.9Z"/></svg>
+          </a>
+          <a data-social="twitter" href="https://x.com/miftahjbr" target="_blank" rel="noopener" aria-label="Twitter / X @miftahjbr">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 4l16 16M20 4L4 20"/></svg>
+          </a>
+          <a data-social="youtube" href="https://www.youtube.com/@miftaharifin-v3r" target="_blank" rel="noopener" aria-label="YouTube @miftaharifin-v3r">
+            <svg viewBox="0 0 24 24" fill="currentColor"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M10.2 9.3v5.4c0 .45.5.74.9.52l4.6-2.7a.62.62 0 0 0 0-1.04l-4.6-2.7a.62.62 0 0 0-.9.52Z"/></svg>
+          </a>
+        </div>
+        <p style="margin-top:14px">Instagram: <a href="https://www.instagram.com/miftah_jbr" target="_blank" rel="noopener"><strong>@miftah_jbr</strong></a> · Twitter / X: <a href="https://x.com/miftahjbr" target="_blank" rel="noopener"><strong>@miftahjbr</strong></a><br />YouTube: <a href="https://www.youtube.com/@miftaharifin-v3r" target="_blank" rel="noopener"><strong>@miftaharifin-v3r</strong></a></p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> Miftah Arifin · lesehan.my.id</span>
+      <span id="pengunjung" hidden>Total kunjungan: <b id="pengunjung-angka">…</b></span>
+      <span>Jember, Jawa Timur</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ============================================================
+     TAUTAN MEDIA SOSIAL — SATU TEMPAT UNTUK MENGGANTI
+     Isi URL akun resmi di bawah ini, lalu semua tombol & ikon
+     media sosial di halaman (bagian Media Sosial dan footer)
+     akan otomatis mengarah ke alamat tersebut.
+     Kosongkan ("") bila akun belum akan ditautkan.
+     ============================================================ */
+  var SOCIAL_LINKS = {
+    instagram: "https://www.instagram.com/miftah_jbr",
+    facebook: "https://www.facebook.com/share/1Jr8r7mXZv/",
+    twitter: "https://x.com/miftahjbr",
+    youtube: "https://www.youtube.com/@miftaharifin-v3r"
+  };
+  var SOCIAL_NAMES = { instagram: "Instagram", facebook: "Facebook", twitter: "Twitter / X", youtube: "YouTube" };
+
+  (function applySocialLinks(){
+    var note = document.getElementById("sos-note");
+    document.querySelectorAll("[data-social]").forEach(function(el){
+      var key = el.getAttribute("data-social");
+      var url = SOCIAL_LINKS[key] || "";
+      if (url) {
+        el.setAttribute("href", url);
+        el.setAttribute("target", "_blank");
+        el.setAttribute("rel", "noopener");
+        el.removeAttribute("aria-disabled");
+        el.classList.remove("is-pending");
+      } else {
+        el.setAttribute("href", "#sosial");
+        el.setAttribute("aria-disabled", "true");
+        el.classList.add("is-pending");
+        el.addEventListener("click", function(ev){
+          ev.preventDefault();
+          if (note) note.textContent = "Tautan " + (SOCIAL_NAMES[key] || key) + " belum ditautkan — akun resminya akan dihubungkan ke tombol ini.";
+          var target = document.getElementById("sosial");
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
+    });
+  })();
+
+  /* Menu tarik-turun (pull down) pada navigasi atas */
+  (function(){
+    var items = document.querySelectorAll(".nav-item");
+    function closeAll(except){
+      items.forEach(function(it){
+        if (it !== except) {
+          it.classList.remove("open");
+          var b = it.querySelector(".nav-drop-btn");
+          if (b) b.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+    items.forEach(function(it){
+      var btn = it.querySelector(".nav-drop-btn");
+      if (!btn) return;
+      btn.addEventListener("click", function(ev){
+        ev.stopPropagation();
+        var willOpen = !it.classList.contains("open");
+        closeAll(it);
+        it.classList.toggle("open", willOpen);
+        btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+      });
+      it.querySelectorAll(".drop-menu a").forEach(function(a){
+        a.addEventListener("click", function(){
+          closeAll(null);
+          it.classList.remove("open");
+          btn.setAttribute("aria-expanded", "false");
+        });
+      });
+    });
+    document.addEventListener("click", function(ev){
+      if (!ev.target.closest(".nav-item")) closeAll(null);
+    });
+    document.addEventListener("keydown", function(ev){
+      if (ev.key === "Escape") closeAll(null);
+    });
+  })();
+
+  /* Rubrik interaktif — penjelasan muncul di dalam kartu yang sama */
+  (function(){
+    var cards = document.querySelectorAll(".rubrik");
+    function setCard(card, open){
+      card.setAttribute("aria-expanded", open ? "true" : "false");
+      var more = card.querySelector(".rubrik-more");
+      if (more) more.hidden = !open;
+      var list = card.nextElementSibling;
+      if (list && list.classList.contains("rubrik-articles")) list.hidden = !open;
+    }
+    cards.forEach(function(card){
+      card.addEventListener("click", function(){
+        var willOpen = card.getAttribute("aria-expanded") !== "true";
+        cards.forEach(function(c){ setCard(c, false); });
+        if (willOpen) setCard(card, true);
+      });
+    });
+  })();
+
+  /* Salin kutipan mutiara */
+  (function(){
+    var btn = document.getElementById("salin-kutipan");
+    var status = document.getElementById("copy-status");
+    if (!btn || !status) return;
+    var text = "Doa terbaik sering lahir diam-diam untuk orang lain — saat kau mendoakan saudaramu tanpa ia tahu, malaikat pun mendoakan kebaikan yang sama untukmu.\n\nدَعْوَةُ الْمَرْءِ الْمُسْلِمِ لِأَخِيهِ بِظَهْرِ الْغَيْبِ مُسْتَجَابَةٌ، عِنْدَ رَأْسِهِ مَلَكٌ مُوَكَّلٌ، كُلَّمَا دَعَا لِأَخِيهِ بِخَيْرٍ قَالَ الْمَلَكُ الْمُوَكَّلُ بِهِ: آمِينَ، وَلَكَ بِمِثْلٍ\n\n“Doa seorang Muslim untuk saudaranya tanpa sepengetahuannya adalah doa yang mustajab. Di dekat kepalanya ada malaikat yang diwakilkan; setiap kali ia mendoakan saudaranya dengan kebaikan, malaikat itu berkata: Amin, dan untukmu pun seperti itu.” — HR. Muslim\n\n— Mutiara hari ini, Lesehan (lesehan.my.id)";
+    function done(ok){
+      status.textContent = ok ? "Kutipan tersalin — silakan dibagikan." : "Tidak dapat menyalin otomatis; tekan dan tahan teks kutipan untuk menyalinnya.";
+    }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    }
+    btn.addEventListener("click", function(){
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
+      } else {
+        fallback();
+      }
+    });
+  })();
+
+  /* Tautan halaman mutiara hari ini — dihitung dari baris tanggal panel,
+     supaya ikut berubah setiap hari tanpa mengubah instruksi cron. */
+  (function(){
+    var a = document.getElementById("tautan-mutiara");
+    var d = document.querySelector(".mutiara-date");
+    if (!a || !d) return;
+    var BULAN = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+    var m = d.textContent.match(/Tentang\s+(.+?)\s*·\s*(\d{1,2})\s+(\w+)\s+(\d{4})/);
+    if (!m) { a.style.display = "none"; return; }
+    var bln = BULAN.indexOf(m[3]) + 1;
+    if (!bln) { a.style.display = "none"; return; }
+    var slug = m[1].toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+    var tgl = m[4] + "-" + ("0" + bln).slice(-2) + "-" + ("0" + parseInt(m[2],10)).slice(-2);
+    a.setAttribute("href", "/mutiara/" + tgl + "-" + slug + ".html");
+  })();
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+
+<script>
+(function () {
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  var BULAN = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+  function fmtTanggal(t) {
+    try {
+      var m = String(t).match(/(\d{4})-(\d{2})-(\d{2})/);
+      if (!m) return esc(t);
+      return parseInt(m[3], 10) + " " + BULAN[parseInt(m[2], 10) - 1] + " " + m[1];
+    } catch (e) { return esc(t); }
+  }
+  function slug(s){ return String(s).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,""); }
+  function isiHTML(t) {
+    var paras = Array.isArray(t.isi) ? t.isi : String(t.isi == null ? "" : t.isi).split(/\n\s*\n/);
+    return paras.map(function (p) {
+      return "<p>" + esc(p).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*(.+?)\*/g, "<em>$1</em>").replace(/\n/g, "<br>") + "</p>";
+    }).join("");
+  }
+  var kartu = document.getElementById("artikel-terbaru-card");
+  fetch("/tulisan.json")
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      var daftar = (data && data.daftar) || [];
+      if (!daftar.length) {
+        document.getElementById("artikel-terbaru").style.display = "none";
+        return;
+      }
+      var cards = document.querySelectorAll(".rubrik");
+      cards.forEach(function(card){
+        var list = card.nextElementSibling;
+        if (!list || !list.classList.contains("rubrik-articles")) return;
+        var h3 = card.querySelector("h3");
+        var nama = h3 ? h3.textContent.trim() : "";
+        var punya = [];
+        for (var k = daftar.length - 1; k >= 0; k--) {
+          if (daftar[k].rubrik === nama) punya.push(daftar[k]);
+        }
+        if (!punya.length) {
+          list.innerHTML = "<p class=\"rubrik-list-head\">Artikel di rubrik " + esc(nama) + ":</p><p class=\"rubrik-list-note\">Belum ada artikel di rubrik ini.</p>";
+          return;
+        }
+        var out = "<p class=\"rubrik-list-head\">Artikel di rubrik " + esc(nama) + ":</p>";
+        punya.forEach(function(t){
+          out += "<p class=\"arsip-judul\"><a href=\"/tulisan/" + slug(t.judul) + ".html\">" + esc(t.judul) + "</a> <span class=\"artikel-meta\">— Miftah Arifin · " + fmtTanggal(t.tanggal) + "</span></p>";
+        });
+        out += "<p class=\"artikel-buka\"><a href=\"/rubrik/" + slug(nama) + ".html\">Lihat halaman rubrik →</a></p>";
+        list.innerHTML = out;
+      });
+      var terbaru = daftar[daftar.length - 1];
+      kartu.innerHTML = "<p class=\"artikel-kicker\">Artikel Terbaru</p>"
+        + "<h3>" + esc(terbaru.judul) + "</h3>"
+        + "<p class=\"artikel-meta\">Oleh Miftah Arifin · " + esc(terbaru.rubrik) + "</p>"
+        + "<div class=\"artikel-isi\">" + isiHTML(terbaru) + "</div>"
+        + "<p class=\"artikel-buka\"><a href=\"/tulisan/" + slug(terbaru.judul) + ".html\">Baca di halaman sendiri ↗</a></p>";
+    })
+    .catch(function () {
+      kartu.innerHTML = "<p>Artikel belum tersedia.</p>";
+      document.querySelectorAll(".rubrik-articles").forEach(function(list){
+        list.innerHTML = "<p class=\"rubrik-list-note\">Daftar artikel belum tersedia.</p>";
+      });
+    });
+})();
+</script>
+<script>
+/* Penghitung kunjungan: menambah angka lewat counter.php, lalu menampilkannya.
+   Jika endpoint tidak terjangkau (mis. salinan Netlify tanpa PHP), angka tetap tersembunyi. */
+fetch("counter.php", {cache: "no-store"})
+  .then(function (r) { return r.json(); })
+  .then(function (d) {
+    if (!d || typeof d.count !== "number") return;
+    var el = document.getElementById("pengunjung");
+    var angka = document.getElementById("pengunjung-angka");
+    if (el && angka) {
+      angka.textContent = d.count.toLocaleString("id-ID");
+      el.hidden = false;
+    }
+  })
+  .catch(function () {});
+</script>
+
+</body>
+</html>

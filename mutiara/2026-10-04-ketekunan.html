@@ -309,6 +309,33 @@
     .nav > a,.nav-drop-btn{font-size:.84rem}
   }
 
+  /* ===== Tampilan majalah (19 Des 2026) ===== */
+  .mag-hero{position:relative;border-radius:20px;overflow:hidden;margin:28px auto 0;width:min(1120px,calc(100% - 40px))}
+  .mag-hero img{width:100%;height:min(68vh,560px);object-fit:cover;display:block}
+  .mag-hero .lapisan{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,5vw,56px);color:#fff;background:linear-gradient(to top,rgba(16,46,35,.85),rgba(16,46,35,.18) 55%,transparent)}
+  .mag-kicker{letter-spacing:.18em;text-transform:uppercase;font-size:.8rem;font-weight:700}
+  .mag-hero h1{font-family:"Fraunces",Georgia,serif;font-size:clamp(3rem,9vw,6rem);margin:.1em 0 0;color:#fff}
+  .mag-hero p{font-size:clamp(1.05rem,2.4vw,1.4rem);margin:.3em 0 0;max-width:38ch;color:#fff}
+  .mag-judul-seksi{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 20px}
+  .mag-judul-seksi h2{font-family:"Fraunces",Georgia,serif;font-size:2rem;margin:0}
+  .mag-kisi{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px}
+  .mag-kartu{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
+  .mag-kartu:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(31,92,70,.16)}
+  .mag-kartu img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+  .mag-kartu .isi{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .mag-rubrik{color:var(--terra);font-weight:700;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase}
+  .mag-kartu h3{font-family:"Fraunces",Georgia,serif;font-size:1.45rem;margin:0;line-height:1.2}
+  .mag-kartu h3 a{color:var(--ink);text-decoration:none}
+  .mag-kartu p{margin:0;color:var(--ink-soft);flex:1}
+  .mag-meta{color:var(--ink-faint);font-size:.88rem}
+  footer{background:#143d2f;color:#d8e2d5;border-top:none}
+  footer .wordmark{color:#fff}footer .wordmark span{color:#e9c46a}
+  footer p,footer a{color:#d8e2d5}footer a:hover{color:#fff}
+  footer h4{color:#e9c46a}
+  footer .foot-bottom{border-top-color:rgba(255,255,255,.25);color:#b9c9b4}
+  footer .foot-social a{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);color:#fff}
+  @media (max-width:560px){.mag-hero{width:100%;border-radius:0;margin-top:0}}
+
   .artikel-buka{margin:16px 0 0;font-weight:700}
   .page-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;align-items:center}
   .page-actions .btn{min-height:44px}
@@ -383,6 +410,7 @@
       <span>© <span id="year">2026</span> Miftah Arifin · lesehan.my.id</span>
       <span id="pengunjung" hidden>Total kunjungan: <b id="pengunjung-angka">…</b></span>
       <span>Jember, Jawa Timur</span>
+      <span>Foto beranda &amp; kartu: Lorem Picsum (Unsplash)</span>
     </div>
   </div>
 </footer>
