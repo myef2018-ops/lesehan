@@ -710,9 +710,7 @@
     { nama: "Catatan Kampus", url: "/rubrik/catatan-kampus.html" },
     { nama: "Catatan Kuliah", url: "/rubrik/catatan-kuliah.html" },
     { nama: "Kosa Kata", url: "/rubrik/kosa-kata.html" },
-    { nama: "Cerita Sehari-hari", url: "/rubrik/cerita-sehari-hari.html" },
-    { nama: "Mutiara Kata", url: "/arsip.html#arsip-mutiara" },
-    { nama: "Kalimat Penyemangat", url: "/arsip.html#arsip-penyemangat" }
+    { nama: "Cerita Sehari-hari", url: "/rubrik/cerita-sehari-hari.html" }
   ];
   function ambil(url) {
     return fetch(url, { cache: "no-cache" })
@@ -746,43 +744,13 @@
       + "<p>" + esc(ringkas(paras[0], 180)) + "</p>"
       + "<span class=\"mag-meta\">" + fmtTanggal(t.tanggal) + "</span></div>");
   }
-  function judulTema(tema) {
-    var t = String(tema || "Mutiara Kata");
-    return t.charAt(0).toUpperCase() + t.slice(1);
-  }
-  function kartuMutiara(kat, m) {
-    if (!m) return kolom(kat, "<p class=\"mag-kosong\">Belum ada tulisan.</p>");
-    var url = "/mutiara/" + m.tanggal + "-" + slug(m.tema) + ".html";
-    var judul = judulTema(m.tema);
-    return kolom(kat,
-      "<a href=\"" + url + "\"><img src=\"https://picsum.photos/seed/lesehan-mutiara-kata/900/600\" alt=\"" + esc(judul) + "\" loading=\"lazy\"></a>"
-      + "<div class=\"isi\"><span class=\"mag-rubrik\">" + esc(kat.nama) + "</span><h3><a href=\"" + url + "\">" + esc(judul) + "</a></h3>"
-      + "<p>" + esc(ringkas(m.kutipan, 180)) + "</p>"
-      + "<span class=\"mag-meta\">" + fmtTanggal(m.tanggal) + (m.sumber ? " · " + esc(m.sumber) : "") + "</span></div>");
-  }
-  function kartuPenyemangat(kat, k) {
-    if (!k) return kolom(kat, "<p class=\"mag-kosong\">Belum ada tulisan.</p>");
-    var url = "/penyemangat/" + k.tanggal + ".html";
-    var judul = "Penyemangat " + fmtTanggal(k.tanggal);
-    return kolom(kat,
-      "<a href=\"" + url + "\"><img src=\"https://picsum.photos/seed/lesehan-kalimat-penyemangat/900/600\" alt=\"" + esc(judul) + "\" loading=\"lazy\"></a>"
-      + "<div class=\"isi\"><span class=\"mag-rubrik\">" + esc(kat.nama) + "</span><h3><a href=\"" + url + "\">" + esc(judul) + "</a></h3>"
-      + "<p>" + esc(ringkas(k.kalimat, 220)) + "</p>"
-      + "<span class=\"mag-meta\">" + fmtTanggal(k.tanggal) + "</span></div>");
-  }
-  Promise.all([ambil("/tulisan.json"), ambil("/mutiara.json"), ambil("/penyemangat.json")])
-    .then(function (hasil) {
-      var tulisan = hasil[0], mutiara = hasil[1], penyemangat = hasil[2];
+  ambil("/tulisan.json")
+    .then(function (tulisan) {
       /* Kolom kategori diurutkan dari postingan terbaru tiap kategori (menurun);
          kategori tanpa tulisan di paling bawah. */
       var kolomKategori = KATEGORI.map(function (kat, i) {
-        var item, html;
-        if (kat.nama === "Mutiara Kata") { item = terbaru(mutiara); html = kartuMutiara(kat, item); }
-        else if (kat.nama === "Kalimat Penyemangat") { item = terbaru(penyemangat); html = kartuPenyemangat(kat, item); }
-        else {
-          item = terbaru(tulisan.filter(function (t) { return t.rubrik === kat.nama; }));
-          html = kartuTulisan(kat, item, i);
-        }
+        var item = terbaru(tulisan.filter(function (t) { return t.rubrik === kat.nama; }));
+        var html = kartuTulisan(kat, item, i);
         var waktu = item ? new Date(item.tanggal).getTime() : NaN;
         return { html: html, waktu: isNaN(waktu) ? -Infinity : waktu, urutan: i };
       });
