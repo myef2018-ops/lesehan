@@ -132,7 +132,7 @@
   .artikel-panel .artikel-kicker{font-size:.78rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--terra);margin:0 0 8px}
   .artikel-panel h3{font-family:"Lora",serif;font-size:clamp(1.35rem,2.6vw,1.7rem);line-height:1.25;margin:0 0 6px;font-weight:700}
   .artikel-panel .artikel-meta{font-size:.85rem;color:#47544a;margin:0 0 14px}
-  .artikel-panel .artikel-isi{line-height:1.6;text-align:justify}
+  .artikel-panel .artikel-isi{line-height:1.3;text-align:justify}
   .artikel-buka{margin:16px 0 0;font-weight:700}
   .artikel-isi p{margin:0 0 12px}
   .artikel-isi p:last-child{margin-bottom:0}
@@ -184,7 +184,7 @@
   .rubrik-articles .arsip-judul .artikel-meta{font-weight:400;font-size:.85rem;color:var(--ink-soft)}
   .rubrik-articles summary{cursor:pointer;font-weight:700;line-height:1.5}
   .rubrik-articles summary .artikel-meta{font-weight:400;font-size:.85rem;color:var(--ink-soft)}
-  .rubrik-articles .artikel-isi{margin-top:10px;line-height:1.6;text-align:justify}
+  .rubrik-articles .artikel-isi{margin-top:10px;line-height:1.3;text-align:justify}
   @keyframes rubrik-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
   /* Tulisan */
   .tulisan-box{background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);padding:clamp(26px,4vw,44px);text-align:center}
@@ -234,8 +234,18 @@
   #sosial .sos-icon svg{width:24px;height:24px}
   #sosial .sos-card h3{margin:0;font-size:1.08rem;line-height:1.25;align-self:end}
   #sosial .sos-handle{font-size:.9rem;line-height:1.3;align-self:start;overflow-wrap:anywhere}
+  @media (max-width:560px){
+    #sosial .sosial-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+    #sosial .sos-card{column-gap:10px;padding:12px}
+    #sosial .sos-icon{width:38px;height:38px}
+    #sosial .sos-card h3{font-size:.98rem}
+    #sosial .sos-handle{font-size:.82rem}
+  }
   /* ---------- Ikhtiar Bersama ---------- */
   .dukung-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .dukung-grid .sos-card{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:start}
+  .dukung-grid .sos-icon{grid-row:1/5}
+  .dukung-grid .sos-card h3{margin:2px 0 0}
   .dukung-icon{background:var(--green)}
   .dukung-icon.terra{background:var(--terra)}
   /* Footer */
@@ -335,11 +345,12 @@
   .mag-kartu:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(31,92,70,.16)}
   .mag-kartu img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
   .mag-kartu .isi{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
-  .mag-rubrik{color:var(--terra);font-weight:700;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase}
+  .mag-rubrik{color:var(--terra);font-weight:700;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
   .mag-kartu h3{font-family:"Fraunces",Georgia,serif;font-size:1.45rem;margin:0;line-height:1.2}
   .mag-kartu h3 a{color:var(--ink);text-decoration:none}
   .mag-kartu p{margin:0;color:var(--ink-soft);flex:1}
   .mag-meta{color:var(--ink-faint);font-size:.88rem}
+  .mag-selengkapnya{color:var(--green);font-weight:700;text-decoration:none;margin-top:4px}
   footer{background:#143d2f;color:#d8e2d5;border-top:none;margin-top:14px}
   footer .foot p,footer .foot a{color:#d8e2d5}footer .foot a:hover{color:#fff}
   footer .foot .wordmark{color:#fff}footer .foot .wordmark span{color:#e9c46a}
