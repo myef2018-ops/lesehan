@@ -228,6 +228,12 @@
   .sos-link:hover{text-decoration:underline}
   .sos-link.is-pending{color:var(--ink-faint);pointer-events:none;font-weight:600}
   .sos-note{margin-top:10px;font-size:.9rem;color:var(--terra);min-height:1.4em;font-weight:600}
+  /* Kartu medsos ramping: ikon kiri, nama+handle kanan */
+  #sosial .sos-card{display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:1px;align-items:center;padding:14px 16px}
+  #sosial .sos-icon{grid-row:1/3;width:44px;height:44px;border-radius:12px}
+  #sosial .sos-icon svg{width:24px;height:24px}
+  #sosial .sos-card h3{margin:0;font-size:1.08rem;line-height:1.25;align-self:end}
+  #sosial .sos-handle{font-size:.9rem;line-height:1.3;align-self:start;overflow-wrap:anywhere}
   /* ---------- Ikhtiar Bersama ---------- */
   .dukung-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
   .dukung-icon{background:var(--green)}
