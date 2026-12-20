@@ -702,7 +702,7 @@
         document.getElementById("artikel-terbaru").style.display = "none";
         return;
       }
-      var enam = daftar.slice(-6).reverse();
+      var enam = daftar.slice().sort(function(a,b){return new Date(b.tanggal)-new Date(a.tanggal);}).slice(0,6);
       kartu.innerHTML = enam.map(function(t, i){
         var paras = Array.isArray(t.isi) ? t.isi : [String(t.isi || "")];
         var ringkas = String(paras[0] || "").replace(/\*+/g, "");
