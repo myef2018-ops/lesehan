@@ -350,6 +350,7 @@
   .mag-kartu h3 a{color:var(--ink);text-decoration:none}
   .mag-kartu p{margin:0;color:var(--ink-soft);flex:1}
   .mag-meta{color:var(--ink-faint);font-size:.88rem}
+  .mag-selengkapnya{color:var(--green);font-weight:700;text-decoration:none;margin-top:4px}
   footer{background:#143d2f;color:#d8e2d5;border-top:none;margin-top:14px}
   footer .foot p,footer .foot a{color:#d8e2d5}footer .foot a:hover{color:#fff}
   footer .foot .wordmark{color:#fff}footer .foot .wordmark span{color:#e9c46a}
@@ -750,7 +751,8 @@
       "<a href=\"" + url + "\"><img src=\"" + gambar + "\" alt=\"" + esc(t.judul) + "\" loading=\"lazy\"></a>"
       + "<div class=\"isi\"><a class=\"mag-rubrik\" href=\"" + kat.url + "\">" + esc(kat.nama) + "</a><h3><a href=\"" + url + "\">" + esc(t.judul) + "</a></h3>"
       + "<p>" + esc(ringkas(paras[0], 180)) + "</p>"
-      + "<span class=\"mag-meta\">" + fmtTanggal(t.tanggal) + "</span></div>");
+      + "<span class=\"mag-meta\">" + fmtTanggal(t.tanggal) + "</span>"
+      + "<a class=\"mag-selengkapnya\" href=\"" + url + "\">Selengkapnya →</a></div>");
   }
   ambil("/tulisan.json")
     .then(function (tulisan) {
