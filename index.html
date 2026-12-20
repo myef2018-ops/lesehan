@@ -411,58 +411,6 @@
     </div>
   </section>
 
-  <!-- ================= RUBRIK ================= -->
-  <section id="rubrik">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker">Rubrik</p>
-      </div>
-      <div class="rubrik-grid" role="group" aria-label="Pilih rubrik">
-        <button class="rubrik" type="button" aria-expanded="false">
-          <span class="num">— satu</span><h3>Esai Ringan</h3><p>Gagasan sehari-hari yang ditulis ringan, tanpa beban.</p>
-          <span class="rubrik-toggle"><span class="chev" aria-hidden="true">▾</span></span>
-          <span class="rubrik-more" hidden>Tulisan pendek yang berangkat dari hal-hal kecil sehari-hari — dibaca sekali duduk, tetapi semoga tinggalnya lama di kepala.</span>
-        </button>
-          <div class="rubrik-articles" hidden><p class="rubrik-list-note">Memuat daftar artikel…</p></div>
-        <button class="rubrik" type="button" aria-expanded="false">
-          <span class="num">— dua</span><h3>Opini</h3><p>Pandangan atas isu yang sedang berjalan.</p>
-          <span class="rubrik-toggle"><span class="chev" aria-hidden="true">▾</span></span>
-          <span class="rubrik-more" hidden>Sikap dan pandangan atas isu pendidikan, keagamaan, dan kehidupan kampus — disampaikan terbuka, dengan argumen yang bisa diperdebatkan.</span>
-        </button>
-          <div class="rubrik-articles" hidden><p class="rubrik-list-note">Memuat daftar artikel…</p></div>
-        <button class="rubrik" type="button" aria-expanded="false">
-          <span class="num">— tiga</span><h3>Refleksi</h3><p>Renungan pelan-pelan, untuk diri sendiri terlebih dahulu.</p>
-          <span class="rubrik-toggle"><span class="chev" aria-hidden="true">▾</span></span>
-          <span class="rubrik-more" hidden>Perenungan yang lebih sunyi: tentang ilmu, umur, amanah, dan perjalanan menjadi manusia yang terus belajar.</span>
-        </button>
-          <div class="rubrik-articles" hidden><p class="rubrik-list-note">Memuat daftar artikel…</p></div>
-        <button class="rubrik" type="button" aria-expanded="false">
-          <span class="num">— empat</span><h3>Catatan Kampus</h3><p>Dari kelas, bimbingan, dan kehidupan akademik.</p>
-          <span class="rubrik-toggle"><span class="chev" aria-hidden="true">▾</span></span>
-          <span class="rubrik-more" hidden>Catatan dari ruang kuliah, rapat, dan koridor Pascasarjana — tentang mutu, mengajar, membimbing, dan menjaga marwah perguruan tinggi.</span>
-        </button>
-          <div class="rubrik-articles" hidden><p class="rubrik-list-note">Memuat daftar artikel…</p></div>
-        <button class="rubrik" type="button" aria-expanded="false">
-          <span class="num">— lima</span><h3>Catatan Kuliah</h3><p>Catatan dari ruang kuliah dan bahan ajar.</p>
-          <span class="rubrik-toggle"><span class="chev" aria-hidden="true">▾</span></span>
-          <span class="rubrik-more" hidden>Ringkasan dan renungan dari perkuliahan — hukum keluarga, perbandingan hukum, dan pemikiran Islam — ditulis agar mudah dibaca ulang dan dibagikan.</span>
-        </button>
-          <div class="rubrik-articles" hidden><p class="rubrik-list-note">Memuat daftar artikel…</p></div>
-        <button class="rubrik" type="button" aria-expanded="false">
-          <span class="num">— enam</span><h3>Kosa Kata</h3><p>Petikan kata dalam kehidupan kita</p>
-          <span class="rubrik-toggle"><span class="chev" aria-hidden="true">▾</span></span>
-          <span class="rubrik-more" hidden>Mengenal kata dan ungkapan, memahami makna, serta menemukan hikmah di baliknya.</span>
-        </button>
-          <div class="rubrik-articles" hidden><p class="rubrik-list-note">Memuat daftar artikel…</p></div>
-        <button class="rubrik" type="button" aria-expanded="false">
-          <span class="num">— tujuh</span><h3>Cerita Sehari-hari</h3><p>Kisah kecil yang singgah di tengah kesibukan.</p>
-          <span class="rubrik-toggle"><span class="chev" aria-hidden="true">▾</span></span>
-          <span class="rubrik-more" hidden>Kisah-kisah kecil dari rumah, perjalanan, dan perjumpaan dengan orang-orang biasa yang sering justru mengajarkan hal luar biasa.</span>
-        </button>
-          <div class="rubrik-articles" hidden><p class="rubrik-list-note">Memuat daftar artikel…</p></div>
-      </div>
-    </div>
-  </section>
 
   <!-- ================= MEDIA SOSIAL ================= -->
   <!--
@@ -678,24 +626,6 @@
     });
   })();
 
-  /* Rubrik interaktif — penjelasan muncul di dalam kartu yang sama */
-  (function(){
-    var cards = document.querySelectorAll(".rubrik");
-    function setCard(card, open){
-      card.setAttribute("aria-expanded", open ? "true" : "false");
-      var more = card.querySelector(".rubrik-more");
-      if (more) more.hidden = !open;
-      var list = card.nextElementSibling;
-      if (list && list.classList.contains("rubrik-articles")) list.hidden = !open;
-    }
-    cards.forEach(function(card){
-      card.addEventListener("click", function(){
-        var willOpen = card.getAttribute("aria-expanded") !== "true";
-        cards.forEach(function(c){ setCard(c, false); });
-        if (willOpen) setCard(card, true);
-      });
-    });
-  })();
 
   /* Salin kutipan mutiara */
   (function(){
@@ -777,27 +707,6 @@
         document.getElementById("artikel-terbaru").style.display = "none";
         return;
       }
-      var cards = document.querySelectorAll(".rubrik");
-      cards.forEach(function(card){
-        var list = card.nextElementSibling;
-        if (!list || !list.classList.contains("rubrik-articles")) return;
-        var h3 = card.querySelector("h3");
-        var nama = h3 ? h3.textContent.trim() : "";
-        var punya = [];
-        for (var k = daftar.length - 1; k >= 0; k--) {
-          if (daftar[k].rubrik === nama) punya.push(daftar[k]);
-        }
-        if (!punya.length) {
-          list.innerHTML = "<p class=\"rubrik-list-head\">Artikel di rubrik " + esc(nama) + ":</p><p class=\"rubrik-list-note\">Belum ada artikel di rubrik ini.</p>";
-          return;
-        }
-        var out = "<p class=\"rubrik-list-head\">Artikel di rubrik " + esc(nama) + ":</p>";
-        punya.forEach(function(t){
-          out += "<p class=\"arsip-judul\"><a href=\"/tulisan/" + slug(t.judul) + ".html\">" + esc(t.judul) + "</a> <span class=\"artikel-meta\">— Miftah Arifin · " + fmtTanggal(t.tanggal) + "</span></p>";
-        });
-        out += "<p class=\"artikel-buka\"><a href=\"/rubrik/" + slug(nama) + ".html\">Lihat halaman rubrik →</a></p>";
-        list.innerHTML = out;
-      });
       var enam = daftar.slice(-6).reverse();
       kartu.innerHTML = enam.map(function(t, i){
         var paras = Array.isArray(t.isi) ? t.isi : [String(t.isi || "")];
@@ -814,9 +723,6 @@
     })
     .catch(function () {
       kartu.innerHTML = "<p>Tulisan belum tersedia.</p>";
-      document.querySelectorAll(".rubrik-articles").forEach(function(list){
-        list.innerHTML = "<p class=\"rubrik-list-note\">Daftar artikel belum tersedia.</p>";
-      });
     });
 })();
 </script>
