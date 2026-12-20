@@ -324,7 +324,13 @@
   .mag-hero p{font-size:clamp(1.05rem,2.4vw,1.4rem);margin:.3em 0 0;max-width:38ch;color:#fff}
   .mag-judul-seksi{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 20px}
   .mag-judul-seksi h2{font-family:"Fraunces",Georgia,serif;font-size:2rem;margin:0}
-  .mag-kisi{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px}
+  .mag-kisi{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .mag-kategori-head{padding:14px 20px;border-bottom:1px solid var(--line);background:var(--bg-soft)}
+  .mag-kategori-head a{font-family:"Fraunces",Georgia,serif;font-size:1.18rem;font-weight:700;color:var(--ink);text-decoration:none}
+  .mag-kategori-head a:hover{color:var(--terra)}
+  .mag-kosong{padding:20px 22px 24px;color:var(--ink-soft);margin:0}
+  @media (max-width:900px){.mag-kisi{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:560px){.mag-kisi{grid-template-columns:1fr}}
   .mag-kartu{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
   .mag-kartu:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(31,92,70,.16)}
   .mag-kartu img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
@@ -404,10 +410,10 @@
   </div>
 
   <!-- ================= MUTIARA ================= -->
-  <!-- ================= ARTIKEL TERBARU ================= -->
-  <section id="artikel-terbaru" style="padding-top:16px">
+  <!-- ================= KATEGORI: POSTINGAN TERBARU TIAP KATEGORI ================= -->
+  <section id="kategori-terbaru" style="padding-top:16px">
     <div class="wrap">
-      <div class="mag-kisi" id="artikel-terbaru-grid"><p>Memuat tulisan terbaru…</p></div>
+      <div class="mag-kisi" id="kategori-terbaru-grid"><p>Memuat kategori tulisan…</p></div>
     </div>
   </section>
 
@@ -693,31 +699,82 @@
       return "<p>" + esc(p).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*(.+?)\*/g, "<em>$1</em>").replace(/\n/g, "<br>") + "</p>";
     }).join("");
   }
-  var kartu = document.getElementById("artikel-terbaru-grid");
-  fetch("/tulisan.json", { cache: "no-cache" })
-    .then(function (r) { return r.json(); })
-    .then(function (data) {
-      var daftar = (data && data.daftar) || [];
-      if (!daftar.length) {
-        document.getElementById("artikel-terbaru").style.display = "none";
-        return;
-      }
-      var enam = daftar.slice().sort(function(a,b){return new Date(b.tanggal)-new Date(a.tanggal);}).slice(0,6);
-      kartu.innerHTML = enam.map(function(t, i){
-        var paras = Array.isArray(t.isi) ? t.isi : [String(t.isi || "")];
-        var ringkas = String(paras[0] || "").replace(/\*+/g, "");
-        if (ringkas.length > 180) ringkas = ringkas.slice(0, 180).replace(/\s+\S*$/, "") + "…";
-        var url = "/tulisan/" + slug(t.judul) + ".html";
-        var gambar = t.gambar ? esc(t.gambar) : "https://picsum.photos/seed/lesehan" + (101 + i) + "/900/600";
-        return "<article class=\"mag-kartu\"><a href=\"" + url + "\"><img src=\"" + gambar + "\" alt=\"" + esc(t.judul) + "\" loading=\"lazy\"></a>"
-          + "<div class=\"isi\"><span class=\"mag-rubrik\">" + esc(t.rubrik) + "</span>"
-          + "<h3><a href=\"" + url + "\">" + esc(t.judul) + "</a></h3>"
-          + "<p>" + esc(ringkas) + "</p>"
-          + "<span class=\"mag-meta\">Oleh Miftah Arifin · " + fmtTanggal(t.tanggal) + "</span></div></article>";
+  var kartu = document.getElementById("kategori-terbaru-grid");
+  var KATEGORI = [
+    { nama: "Esai Ringan", url: "/rubrik/esai-ringan.html" },
+    { nama: "Opini", url: "/rubrik/opini.html" },
+    { nama: "Refleksi", url: "/rubrik/refleksi.html" },
+    { nama: "Catatan Kampus", url: "/rubrik/catatan-kampus.html" },
+    { nama: "Catatan Kuliah", url: "/rubrik/catatan-kuliah.html" },
+    { nama: "Kosa Kata", url: "/rubrik/kosa-kata.html" },
+    { nama: "Cerita Sehari-hari", url: "/rubrik/cerita-sehari-hari.html" },
+    { nama: "Mutiara Kata", url: "/arsip.html#arsip-mutiara" },
+    { nama: "Kalimat Penyemangat", url: "/arsip.html#arsip-penyemangat" }
+  ];
+  function ambil(url) {
+    return fetch(url, { cache: "no-cache" })
+      .then(function (r) { return r.json(); })
+      .then(function (data) { return (data && data.daftar) || []; })
+      .catch(function () { return []; });
+  }
+  function terbaru(daftar) {
+    return daftar.slice().sort(function (a, b) {
+      return new Date(b.tanggal) - new Date(a.tanggal);
+    })[0] || null;
+  }
+  function ringkas(teks, maks) {
+    var t = String(teks || "").replace(/\*+/g, "");
+    if (t.length > maks) t = t.slice(0, maks).replace(/\s+\S*$/, "") + "…";
+    return t;
+  }
+  function kolom(kat, isi) {
+    return "<article class=\"mag-kartu\">"
+      + "<div class=\"mag-kategori-head\"><a href=\"" + kat.url + "\">" + esc(kat.nama) + " <span aria-hidden=\"true\">→</span></a></div>"
+      + isi + "</article>";
+  }
+  function kartuTulisan(kat, t, i) {
+    if (!t) return kolom(kat, "<p class=\"mag-kosong\">Belum ada tulisan.</p>");
+    var paras = Array.isArray(t.isi) ? t.isi : [String(t.isi || "")];
+    var url = "/tulisan/" + slug(t.judul) + ".html";
+    var gambar = t.gambar ? esc(t.gambar) : "https://picsum.photos/seed/lesehan-" + slug(kat.nama) + "/900/600";
+    return kolom(kat,
+      "<a href=\"" + url + "\"><img src=\"" + gambar + "\" alt=\"" + esc(t.judul) + "\" loading=\"lazy\"></a>"
+      + "<div class=\"isi\"><h3><a href=\"" + url + "\">" + esc(t.judul) + "</a></h3>"
+      + "<p>" + esc(ringkas(paras[0], 180)) + "</p>"
+      + "<span class=\"mag-meta\">" + fmtTanggal(t.tanggal) + "</span></div>");
+  }
+  function judulTema(tema) {
+    var t = String(tema || "Mutiara Kata");
+    return t.charAt(0).toUpperCase() + t.slice(1);
+  }
+  function kartuMutiara(kat, m) {
+    if (!m) return kolom(kat, "<p class=\"mag-kosong\">Belum ada tulisan.</p>");
+    var url = "/mutiara/" + m.tanggal + "-" + slug(m.tema) + ".html";
+    var judul = judulTema(m.tema);
+    return kolom(kat,
+      "<a href=\"" + url + "\"><img src=\"https://picsum.photos/seed/lesehan-mutiara-kata/900/600\" alt=\"" + esc(judul) + "\" loading=\"lazy\"></a>"
+      + "<div class=\"isi\"><h3><a href=\"" + url + "\">" + esc(judul) + "</a></h3>"
+      + "<p>" + esc(ringkas(m.kutipan, 180)) + "</p>"
+      + "<span class=\"mag-meta\">" + fmtTanggal(m.tanggal) + (m.sumber ? " · " + esc(m.sumber) : "") + "</span></div>");
+  }
+  function kartuPenyemangat(kat, k) {
+    if (!k) return kolom(kat, "<p class=\"mag-kosong\">Belum ada tulisan.</p>");
+    var url = "/penyemangat/" + k.tanggal + ".html";
+    var judul = "Penyemangat " + fmtTanggal(k.tanggal);
+    return kolom(kat,
+      "<a href=\"" + url + "\"><img src=\"https://picsum.photos/seed/lesehan-kalimat-penyemangat/900/600\" alt=\"" + esc(judul) + "\" loading=\"lazy\"></a>"
+      + "<div class=\"isi\"><h3><a href=\"" + url + "\">" + esc(judul) + "</a></h3>"
+      + "<p>" + esc(ringkas(k.kalimat, 220)) + "</p>"
+      + "<span class=\"mag-meta\">" + fmtTanggal(k.tanggal) + "</span></div>");
+  }
+  Promise.all([ambil("/tulisan.json"), ambil("/mutiara.json"), ambil("/penyemangat.json")])
+    .then(function (hasil) {
+      var tulisan = hasil[0], mutiara = hasil[1], penyemangat = hasil[2];
+      kartu.innerHTML = KATEGORI.map(function (kat, i) {
+        if (kat.nama === "Mutiara Kata") return kartuMutiara(kat, terbaru(mutiara));
+        if (kat.nama === "Kalimat Penyemangat") return kartuPenyemangat(kat, terbaru(penyemangat));
+        return kartuTulisan(kat, terbaru(tulisan.filter(function (t) { return t.rubrik === kat.nama; })), i);
       }).join("");
-    })
-    .catch(function () {
-      kartu.innerHTML = "<p>Tulisan belum tersedia.</p>";
     });
 })();
 </script>
