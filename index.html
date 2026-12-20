@@ -347,11 +347,14 @@
   footer .foot-bottom{border-top-color:rgba(255,255,255,.25);color:#c3d4be}
   footer .foot-social a{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);color:#fff}
   footer .foot-social a:hover{color:#e9c46a;border-color:#e9c46a}
-  /* Footer dua kelompok: Lesehan rata kiri, Jelajahi di ujung kanan wadah,
-     jarak tepi kiri dan kanan sama (keduanya menempel tepi .wrap). */
+  /* Footer dua kelompok: Lesehan rata kiri, Jelajahi rata kanan di ujung wadah.
+     Tepi kanan Jelajahi segaris dengan "Jember, Jawa Timur" di foot-bottom. */
   footer .foot{display:flex;justify-content:space-between;gap:24px}
-  footer .foot>div:last-child{text-align:left;flex:none}
-  @media (max-width:560px){ footer .foot{flex-direction:column;gap:18px} }
+  footer .foot>div:last-child{text-align:right;flex:none}
+  @media (max-width:560px){
+    footer .foot{flex-direction:column;gap:18px}
+    footer .foot-bottom>span:last-child{align-self:flex-end;text-align:right}
+  }
   /* Hero tablet/HP: tinggi mengikuti rasio gambar agar sisi gambar tidak banyak terpotong.
      object-position digeser ke kanan supaya dipan tetap tampak, gunung di tengah tetap masuk. */
   @media (max-width:900px){

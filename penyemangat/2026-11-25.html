@@ -324,7 +324,13 @@
   .mag-hero p{font-size:clamp(1.05rem,2.4vw,1.4rem);margin:.3em 0 0;max-width:38ch;color:#fff}
   .mag-judul-seksi{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 20px}
   .mag-judul-seksi h2{font-family:"Fraunces",Georgia,serif;font-size:2rem;margin:0}
-  .mag-kisi{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px}
+  .mag-kisi{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .mag-kategori-head{padding:14px 20px;border-bottom:1px solid var(--line);background:var(--bg-soft)}
+  .mag-kategori-head a{font-family:"Fraunces",Georgia,serif;font-size:1.18rem;font-weight:700;color:var(--ink);text-decoration:none}
+  .mag-kategori-head a:hover{color:var(--terra)}
+  .mag-kosong{padding:20px 22px 24px;color:var(--ink-soft);margin:0}
+  @media (max-width:900px){.mag-kisi{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:560px){.mag-kisi{grid-template-columns:1fr}}
   .mag-kartu{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
   .mag-kartu:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(31,92,70,.16)}
   .mag-kartu img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
@@ -334,18 +340,21 @@
   .mag-kartu h3 a{color:var(--ink);text-decoration:none}
   .mag-kartu p{margin:0;color:var(--ink-soft);flex:1}
   .mag-meta{color:var(--ink-faint);font-size:.88rem}
-  footer{background:#143d2f;color:#d8e2d5;border-top:none}
+  footer{background:#143d2f;color:#d8e2d5;border-top:none;margin-top:14px}
   footer .foot p,footer .foot a{color:#d8e2d5}footer .foot a:hover{color:#fff}
   footer .foot .wordmark{color:#fff}footer .foot .wordmark span{color:#e9c46a}
   footer .foot h4{color:#e9c46a}
   footer .foot-bottom{border-top-color:rgba(255,255,255,.25);color:#c3d4be}
   footer .foot-social a{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);color:#fff}
   footer .foot-social a:hover{color:#e9c46a;border-color:#e9c46a}
-  /* Footer dua kelompok: Lesehan rata kiri, Jelajahi di ujung kanan wadah,
-     jarak tepi kiri dan kanan sama (keduanya menempel tepi .wrap). */
+  /* Footer dua kelompok: Lesehan rata kiri, Jelajahi rata kanan di ujung wadah.
+     Tepi kanan Jelajahi segaris dengan "Jember, Jawa Timur" di foot-bottom. */
   footer .foot{display:flex;justify-content:space-between;gap:24px}
-  footer .foot>div:last-child{text-align:left;flex:none}
-  @media (max-width:560px){ footer .foot{flex-direction:column;gap:18px} }
+  footer .foot>div:last-child{text-align:right;flex:none}
+  @media (max-width:560px){
+    footer .foot{flex-direction:column;gap:18px}
+    footer .foot-bottom>span:last-child{align-self:flex-end;text-align:right}
+  }
   /* Hero tablet/HP: tinggi mengikuti rasio gambar agar sisi gambar tidak banyak terpotong.
      object-position digeser ke kanan supaya dipan tetap tampak, gunung di tengah tetap masuk. */
   @media (max-width:900px){
