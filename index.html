@@ -750,7 +750,7 @@
     var gambar = t.gambar ? esc(t.gambar) : "https://picsum.photos/seed/lesehan-" + slug(kat.nama) + "/900/600";
     return kolom(kat,
       "<a href=\"" + url + "\"><img src=\"" + gambar + "\" alt=\"" + esc(t.judul) + "\" loading=\"lazy\"></a>"
-      + "<div class=\"isi\"><span class=\"mag-rubrik\">" + esc(kat.nama) + "</span><h3><a href=\"" + url + "\">" + esc(t.judul) + "</a></h3>"
+      + "<div class=\"isi\"><h3><a href=\"" + url + "\">" + esc(t.judul) + "</a></h3>"
       + "<p>" + esc(ringkas(paras[0], 180)) + "</p>"
       + "<span class=\"mag-meta\">" + fmtTanggal(t.tanggal) + "</span></div>");
   }
