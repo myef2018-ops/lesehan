@@ -80,6 +80,16 @@
   .nav > a{color:var(--ink-soft);text-decoration:none;font-size:.9rem;font-weight:600;padding:8px 12px;border-radius:999px}
   .nav > a:hover{background:var(--surface-2);color:var(--ink)}
   .nav > a[aria-current="page"]{background:var(--surface-2);color:var(--ink)}
+  .nav-item{position:relative}
+  .nav-drop-btn{color:var(--ink-soft);background:none;border:none;cursor:pointer;font-family:inherit;font-size:.9rem;font-weight:600;padding:8px 12px;border-radius:999px;display:inline-flex;align-items:center;gap:6px}
+  .nav-drop-btn:hover{background:var(--surface-2);color:var(--ink)}
+  .nav-chev{display:inline-block;font-size:.68rem;transition:transform .2s}
+  .nav-item.open .nav-chev{transform:rotate(180deg)}
+  .drop-menu{position:absolute;top:calc(100% + 6px);right:0;min-width:216px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px rgba(60,40,20,.16);padding:6px;list-style:none;margin:0;display:none;z-index:40}
+  .nav-item.open .drop-menu{display:block}
+  @media (hover:hover) and (min-width:561px){.nav-item:hover .drop-menu,.nav-item:focus-within .drop-menu{display:block}.nav-item:hover .nav-chev{transform:rotate(180deg)}}
+  .drop-menu a{display:block;color:var(--ink-soft);text-decoration:none;font-size:.9rem;font-weight:600;padding:9px 12px;border-radius:8px;white-space:nowrap}
+  .drop-menu a:hover{background:var(--surface-2);color:var(--ink)}
   section{padding:32px 0}
   .page-head{padding:32px 0 8px}
   .page-head .kicker{font-size:.76rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--terra);margin:0 0 6px}
@@ -127,11 +137,36 @@
   <div class="wrap topbar-in">
     <a class="wordmark" href="index.html">Lesehan<span>.</span><small>lesehan.my.id</small></a>
     <nav class="nav" aria-label="Navigasi utama">
-      <a href="index.html#mutiara">Mutiara</a>
-      <a href="arsip.html" aria-current="page">Arsip</a>
+      <a href="https://sinau.lesehan.my.id">Sinau</a>
+      <a href="https://ceria.lesehan.my.id">Belajar Ceria</a>
+      <div class="nav-item">
+        <button class="nav-drop-btn" type="button" aria-haspopup="true" aria-expanded="false">Arsip <span class="nav-chev" aria-hidden="true">▾</span></button>
+        <ul class="drop-menu">
+          <li><a href="/rubrik/esai-ringan.html">Esai Ringan</a></li>
+          <li><a href="/rubrik/opini.html">Opini</a></li>
+          <li><a href="/rubrik/refleksi.html">Refleksi</a></li>
+          <li><a href="/rubrik/catatan-kampus.html">Catatan Kampus</a></li>
+          <li><a href="/rubrik/catatan-kuliah.html">Catatan Kuliah</a></li>
+          <li><a href="/rubrik/kosa-kata.html">Kosa Kata</a></li>
+          <li><a href="/rubrik/cerita-sehari-hari.html">Cerita Sehari-hari</a></li>
+          <li><a href="/arsip.html#arsip-mutiara">Mutiara Kata</a></li>
+          <li><a href="/arsip.html#arsip-penyemangat">Kalimat Penyemangat</a></li>
+        </ul>
+      </div>
     </nav>
   </div>
 </header>
+<script>
+(function(){
+  var items=document.querySelectorAll(".nav-item");
+  function closeAll(except){items.forEach(function(it){if(it!==except){it.classList.remove("open");var b=it.querySelector(".nav-drop-btn");if(b)b.setAttribute("aria-expanded","false");}});}
+  items.forEach(function(it){var btn=it.querySelector(".nav-drop-btn");if(!btn)return;
+    btn.addEventListener("click",function(ev){ev.stopPropagation();var w=!it.classList.contains("open");closeAll(it);it.classList.toggle("open",w);btn.setAttribute("aria-expanded",w?"true":"false");});
+    it.querySelectorAll(".drop-menu a").forEach(function(a){a.addEventListener("click",function(){closeAll(null);it.classList.remove("open");btn.setAttribute("aria-expanded","false");});});});
+  document.addEventListener("click",function(ev){if(!ev.target.closest(".nav-item"))closeAll(null);});
+  document.addEventListener("keydown",function(ev){if(ev.key==="Escape")closeAll(null);});
+})();
+</script>
 
 <main>
   <div class="wrap page-head">
@@ -140,7 +175,7 @@
     <p>Semua tulisan, mutiara, dan kalimat penyemangat yang pernah tayang di Lesehan, dikelompokkan sesuai kategorinya. Ketuk judul tulisan untuk langsung membuka halamannya; ketuk tanggal mutiara atau kalimat penyemangat untuk membaca selengkapnya — setiap konten kini punya halaman sendiri yang bisa dibagikan lewat tautan.</p>
   </div>
 
-  <section>
+  <section id="arsip-mutiara">
     <div class="wrap">
       <div class="sec-head">
         <h2>Arsip Mutiara</h2>
@@ -150,7 +185,7 @@
     </div>
   </section>
 
-  <section>
+  <section id="arsip-penyemangat">
     <div class="wrap">
       <div class="sec-head">
         <h2>Arsip Kalimat Penyemangat</h2>
