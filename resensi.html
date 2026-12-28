@@ -392,10 +392,15 @@
   .r-sampul .r-j{font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:1.15rem;line-height:1.25}
   .r-sampul .r-p{font-family:"Plus Jakarta Sans",sans-serif;font-size:.8rem;opacity:.92}
   .r-panel .r-sampul{width:150px;flex:0 0 150px}
+  .r-cover{margin:0;width:150px;flex:0 0 150px}
+  .r-cover img{width:100%;height:auto;display:block;border-radius:12px}
+  .r-cover figcaption{font-family:"Plus Jakarta Sans",sans-serif;font-size:.68rem;line-height:1.35;opacity:.85;margin-top:6px}
+  .r-cover a{color:inherit}
   .r-chip{background:var(--surface-2);border-radius:999px;padding:2px 10px}
   .r-segera{font-family:"Plus Jakarta Sans",sans-serif;font-size:.85rem;color:var(--gold);font-weight:600}
   @media(max-width:520px){
     .r-panel .r-sampul{width:120px;flex-basis:120px}
+    .r-cover{width:120px;flex-basis:120px}
     }
 </style>
 </head>
@@ -436,7 +441,7 @@
 <p class="r-sub">Resensi buku klasik pilihan berbahasa Indonesia — gagasan utama, kelebihan, catatan kritis, dan untuk siapa buku itu, ditutup refleksi khas Lesehan. Tuntas dibaca sekitar 10–15 menit. Buku bisa diunduh gratis dan legal.</p>
 
 <section class="r-panel">
-<div class="r-sampul" style="background:#173f35"><div class="r-j">Meditations</div><div class="r-p">Marcus Aurelius</div></div>
+<figure class="r-cover"><img src="gambar/meditations-cover.jpg" alt="Sampul edisi pertama Meditations karya Marcus Aurelius, terbitan Zürich 1558" width="480" height="796" loading="lazy"><figcaption>Sampul edisi pertama, Zürich 1558. Sumber: <a href="https://commons.wikimedia.org/wiki/File:Marcus_Aurelius._De_seipso,_seu_vita_sua_(Xylander,_1558).jpg">Wikimedia Commons</a>, domain publik.</figcaption></figure>
 <div>
 <div class="r-label">Resensi Pertama — Segera Hadir</div>
 <h2>Meditations</h2>
