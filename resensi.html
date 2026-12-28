@@ -385,23 +385,29 @@
   .r-main h1{font-family:"Fraunces",Georgia,serif;color:var(--green-2);font-size:clamp(2rem,5vw,2.6rem);margin:.1em 0 .15em;line-height:1.15}
   @media (prefers-color-scheme: dark){ .r-main h1{color:var(--gold)} }
   .r-sub{color:var(--ink-soft);margin-top:0;max-width:46rem}
-  .r-panel{background:var(--green);color:#f7ecd0;border-radius:16px;padding:22px;display:flex;gap:20px;flex-wrap:wrap;align-items:center;margin:24px 0}
-  .r-panel h2{font-family:"Fraunces",Georgia,serif;margin:.1em 0;color:#fff}
-  .r-label{font-family:"Plus Jakarta Sans",sans-serif;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:#e9c46a;font-weight:700}
+  .r-panel{background:linear-gradient(135deg,#173f35 0%,#0f2e27 100%);color:#f7ecd0;border-radius:16px;padding:clamp(20px,4vw,32px);display:grid;grid-template-columns:172px 1fr;gap:clamp(18px,4vw,30px);align-items:start;margin:24px 0;outline:1px solid rgba(217,169,79,.5);outline-offset:-9px;box-shadow:var(--shadow)}
+  .r-panel h2{font-family:"Fraunces",Georgia,serif;font-size:clamp(1.9rem,5vw,2.6rem);line-height:1.1;margin:.12em 0 .18em;color:#fff}
+  .r-label{font-family:"Plus Jakarta Sans",sans-serif;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#e9c46a;font-weight:800}
+  .r-panel-isi{min-width:0}
+  .r-meta{font-size:.92rem;color:rgba(247,236,208,.85);margin:0 0 .55em}
+  .r-deskripsi{font-family:"Lora",Georgia,serif;font-size:1.05rem;line-height:1.45;margin:0 0 1em;max-width:34rem}
+  .r-baris{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+  .r-keterangan{font-family:"Plus Jakarta Sans",sans-serif;font-size:.72rem;line-height:1.45;color:rgba(247,236,208,.68);margin:0;max-width:34rem}
+  .r-keterangan a{color:rgba(247,236,208,.9);text-decoration:underline;text-underline-offset:2px}
   .r-sampul{border-radius:12px;color:#fffcf3;padding:18px 14px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
   .r-sampul .r-j{font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:1.15rem;line-height:1.25}
   .r-sampul .r-p{font-family:"Plus Jakarta Sans",sans-serif;font-size:.8rem;opacity:.92}
   .r-panel .r-sampul{width:150px;flex:0 0 150px}
-  .r-cover{margin:0;display:flex;gap:12px;align-items:flex-start;flex:0 1 auto;min-width:0}
-  .r-cover img{width:150px;flex:0 0 150px;height:auto;display:block;border-radius:12px}
-  .r-cover figcaption{font-family:"Plus Jakarta Sans",sans-serif;font-size:.68rem;line-height:1.35;opacity:.85;max-width:180px;min-width:0}
-  .r-cover a{color:inherit}
-  .r-chip{background:var(--surface-2);border-radius:999px;padding:2px 10px}
-  .r-segera{font-family:"Plus Jakarta Sans",sans-serif;font-size:.85rem;color:var(--gold);font-weight:600}
+  .r-cover{margin:0;min-width:0}
+  .r-cover img{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 14px 28px rgba(0,0,0,.38);outline:1px solid rgba(233,196,106,.45);outline-offset:-1px}
+  .r-chip{background:rgba(255,255,255,.14);color:#f7ecd0;border:1px solid rgba(233,196,106,.4);border-radius:999px;padding:4px 12px;font-family:"Plus Jakarta Sans",sans-serif;font-size:.82rem;font-weight:600}
+  .r-segera{font-family:"Plus Jakarta Sans",sans-serif;font-size:.9rem;color:#e9c46a;font-weight:700}
   @media(max-width:520px){
-    .r-panel .r-sampul{width:120px;flex-basis:120px}
-    .r-cover img{width:100px;flex-basis:100px}
-    .r-cover figcaption{max-width:none;flex:1}
+    .r-panel{grid-template-columns:118px 1fr;gap:16px;padding:18px 16px;outline-offset:-7px}
+    .r-panel h2{font-size:1.65rem}
+    .r-meta{font-size:.85rem}
+    .r-deskripsi{font-size:.97rem}
+    .r-label{font-size:.66rem;letter-spacing:.11em}
     }
 </style>
 </head>
@@ -442,13 +448,14 @@
 <p class="r-sub">Resensi buku klasik pilihan berbahasa Indonesia — gagasan utama, kelebihan, catatan kritis, dan untuk siapa buku itu, ditutup refleksi khas Lesehan. Tuntas dibaca sekitar 10–15 menit. Buku bisa diunduh gratis dan legal.</p>
 
 <section class="r-panel">
-<figure class="r-cover"><img src="gambar/meditations-cover-long.jpg" alt="Sampul Meditations karya Marcus Aurelius, edisi terjemahan George Long, London 1880" width="569" height="1000" loading="lazy"><figcaption>Sampul edisi terjemahan George Long (edisi kedua, London 1880), edisi yang bisa diunduh gratis di <a href="https://www.gutenberg.org/ebooks/15877">Project Gutenberg</a>. Sumber gambar: <a href="https://commons.wikimedia.org/wiki/File:The_Thoughts_of_the_Emperor_Marcus_Aurelius_Antoninus._Translated_by_George_Long_(IA_tho00ughtsofemperomarcrich).pdf">Wikimedia Commons</a>, domain publik.</figcaption></figure>
-<div>
+<figure class="r-cover"><img src="gambar/meditations-cover-long.jpg" alt="Sampul Meditations karya Marcus Aurelius, edisi terjemahan George Long, London 1880" width="569" height="1000" loading="lazy"></figure>
+<div class="r-panel-isi">
 <div class="r-label">Resensi Pertama — Segera Hadir</div>
 <h2>Meditations</h2>
-<p style="margin:.2em 0 1em">Marcus Aurelius · Kepemimpinan &amp; Strategi · ±12 menit baca.<br>
-Catatan harian seorang kaisar Romawi tentang menjaga ketenangan batin di tengah kekuasaan dan peperangan.</p>
-<span class="r-segera" style="color:#e9c46a">Segera hadir.</span> <span class="r-chip" style="background:rgba(255,255,255,.14);color:#f7ecd0">Bisa diunduh gratis</span>
+<p class="r-meta">Marcus Aurelius · Kepemimpinan &amp; Strategi · ±12 menit baca.</p>
+<p class="r-deskripsi">Catatan harian seorang kaisar Romawi tentang menjaga ketenangan batin di tengah kekuasaan dan peperangan.</p>
+<p class="r-baris"><span class="r-segera">Segera hadir.</span><span class="r-chip">Bisa diunduh gratis</span></p>
+<p class="r-keterangan">Sampul edisi terjemahan George Long (edisi kedua, London 1880), edisi yang bisa diunduh gratis di <a href="https://www.gutenberg.org/ebooks/15877">Project Gutenberg</a>. Sumber gambar: <a href="https://commons.wikimedia.org/wiki/File:The_Thoughts_of_the_Emperor_Marcus_Aurelius_Antoninus._Translated_by_George_Long_(IA_tho00ughtsofemperomarcrich).pdf">Wikimedia Commons</a>, domain publik.</p>
 </div>
 </section>
 
